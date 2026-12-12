@@ -1,0 +1,53 @@
+{
+ "status": "SIMULATED",
+ "raw_rows": 32,
+ "dropped": 2,
+ "qc_rules_triggered": {
+  "Duplicate household ID (later copy dropped)": 1,
+  "Interview under 4 minutes": 1
+ },
+ "n": 30,
+ "sites": {
+  "perungudi": {
+   "n": 18,
+   "pct_over60": 39,
+   "pct_hot_roof": 67,
+   "pct_no_fan": 11,
+   "pct_night_4_5": 61,
+   "sleep_nights": 3.9,
+   "pct_symptoms": 72,
+   "spend_median": 780,
+   "days_lost": 5.2,
+   "pct_alert": 22,
+   "pct_pilot": 61
+  },
+  "poompuhar": {
+   "n": 12,
+   "pct_over60": 42,
+   "pct_hot_roof": 42,
+   "pct_no_fan": 25,
+   "pct_night_4_5": 50,
+   "sleep_nights": 3.2,
+   "pct_symptoms": 75,
+   "spend_median": 395,
+   "days_lost": 2.9,
+   "pct_alert": 8,
+   "pct_pilot": 75
+  }
+ },
+ "night_heat_by_roof": {
+  "asbestos_or_metal": 67,
+  "other_roofs": 47,
+  "n_hot": 15,
+  "n_other": 15
+ },
+ "symptom_counts": {
+  "thirst": 5,
+  "headache": 12,
+  "fatigue": 3,
+  "dizziness": 1,
+  "rash": 4,
+  "cramps": 1,
+  "fainting": 0
+ }
+}

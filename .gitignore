@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+~$*
+# intermediate or duplicate outputs
+excel/HeatWatch_Workbook_base.xlsx
+docs/preview/
+HeatWatch_Project_Repository/
+# personal application material: keep off the public repository
+docs/Cover_Letter_*.docx
+docs/Interview_Prep_Sheet.docx
+scripts/12_cover_letter.py
+scripts/22_interview_prep.py
+PROJECT_BLUEPRINT.md
+# large raw downloads: rebuild with scripts/01_fetch_weather.py
+data/raw/era5land_hourly_*.csv

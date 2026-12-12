@@ -1,0 +1,254 @@
+{
+ "43279099999": {
+  "name": "Chennai airport (Meenambakkam)",
+  "site": "perungudi",
+  "lat": 12.994,
+  "lon": 80.181,
+  "base": [
+   1991,
+   2020
+  ],
+  "km_to_site": 8.0,
+  "comparison": {
+   "days": 12624,
+   "tmax_corr": 0.93,
+   "tmax_bias_grid_minus_stn": -2.12,
+   "tmin_corr": 0.89,
+   "tmin_bias_grid_minus_stn": 0.39,
+   "hottest_1pct_stn_mean": 42.6,
+   "hottest_1pct_grid_mean": 39.1,
+   "stn_days_ge_37": 2573,
+   "grid_days_ge_37": 681
+  },
+  "station_trends": {
+   "years_used": 34,
+   "first_year": 1991,
+   "last_year": 2024,
+   "trend_ok": true,
+   "early_label": "1991-2000",
+   "warm": {
+    "per_decade": 12.24,
+    "p": 0.0076,
+    "early": 40.3,
+    "late": 73.2
+   },
+   "hot": {
+    "per_decade": 9.92,
+    "p": 0.0009,
+    "early": 27.7,
+    "late": 54.1
+   },
+   "hw": {
+    "per_decade": 0.0,
+    "p": 0.8675,
+    "early": 1.0,
+    "late": 1.6
+   },
+   "tmin": {
+    "per_decade": 0.13,
+    "p": 0.0408,
+    "early": 24.3,
+    "late": 24.6
+   },
+   "tmax": {
+    "per_decade": 0.36,
+    "p": 0.0,
+    "early": 33.5,
+    "late": 34.4
+   },
+   "hottest_day": [
+    "2003-05-30",
+    45.0
+   ]
+  }
+ },
+ "43278099999": {
+  "name": "Chennai Nungambakkam",
+  "site": "perungudi",
+  "lat": 13.067,
+  "lon": 80.2,
+  "base": [
+   1991,
+   2020
+  ],
+  "km_to_site": 13.0,
+  "comparison": {
+   "days": 3479,
+   "tmax_corr": 0.89,
+   "tmax_bias_grid_minus_stn": -1.71,
+   "tmin_corr": 0.89,
+   "tmin_bias_grid_minus_stn": -0.88,
+   "hottest_1pct_stn_mean": 41.2,
+   "hottest_1pct_grid_mean": 38.4,
+   "stn_days_ge_37": 450,
+   "grid_days_ge_37": 188
+  },
+  "station_trends": {
+   "years_used": 9,
+   "first_year": 2016,
+   "last_year": 2024,
+   "trend_ok": false,
+   "early_label": "2016-2025",
+   "warm": {
+    "per_decade": 4.63,
+    "p": 1.0,
+    "early": 77.1,
+    "late": 77.1
+   },
+   "hot": {
+    "per_decade": 4.48,
+    "p": 0.917,
+    "early": 59.8,
+    "late": 59.8
+   },
+   "hw": {
+    "per_decade": 0.0,
+    "p": 1.0,
+    "early": 0.0,
+    "late": 0.0
+   },
+   "tmin": {
+    "per_decade": -0.37,
+    "p": 0.6022,
+    "early": 25.9,
+    "late": 25.9
+   },
+   "tmax": {
+    "per_decade": -0.07,
+    "p": 0.6022,
+    "early": 33.7,
+    "late": 33.7
+   },
+   "hottest_day": [
+    "2017-05-19",
+    42.6
+   ]
+  }
+ },
+ "43346099999": {
+  "name": "Karaikal",
+  "site": "poompuhar",
+  "lat": 10.917,
+  "lon": 79.833,
+  "base": [
+   1999,
+   2020
+  ],
+  "km_to_site": 25.0,
+  "comparison": {
+   "days": 7508,
+   "tmax_corr": 0.93,
+   "tmax_bias_grid_minus_stn": -2.9,
+   "tmin_corr": 0.82,
+   "tmin_bias_grid_minus_stn": 1.07,
+   "hottest_1pct_stn_mean": 39.9,
+   "hottest_1pct_grid_mean": 34.1,
+   "stn_days_ge_37": 1163,
+   "grid_days_ge_37": 0
+  },
+  "station_trends": {
+   "years_used": 20,
+   "first_year": 2005,
+   "last_year": 2024,
+   "trend_ok": true,
+   "early_label": "2005-2014",
+   "warm": {
+    "per_decade": 28.14,
+    "p": 0.0058,
+    "early": 36.7,
+    "late": 67.9
+   },
+   "hot": {
+    "per_decade": -18.25,
+    "p": 0.0297,
+    "early": 47.8,
+    "late": 37.1
+   },
+   "hw": {
+    "per_decade": 0.0,
+    "p": 0.8014,
+    "early": 0.2,
+    "late": 0.4
+   },
+   "tmin": {
+    "per_decade": 0.31,
+    "p": 0.0071,
+    "early": 24.9,
+    "late": 25.3
+   },
+   "tmax": {
+    "per_decade": -0.37,
+    "p": 0.0104,
+    "early": 33.5,
+    "late": 33.2
+   },
+   "hottest_day": [
+    "2017-05-31",
+    42.4
+   ]
+  }
+ },
+ "43347099999": {
+  "name": "Nagapattinam",
+  "site": "poompuhar",
+  "lat": 10.767,
+  "lon": 79.85,
+  "base": [
+   1991,
+   2020
+  ],
+  "km_to_site": 42.0,
+  "comparison": {
+   "days": 5642,
+   "tmax_corr": 0.92,
+   "tmax_bias_grid_minus_stn": -3.16,
+   "tmin_corr": 0.81,
+   "tmin_bias_grid_minus_stn": 1.1,
+   "hottest_1pct_stn_mean": 40.3,
+   "hottest_1pct_grid_mean": 34.2,
+   "stn_days_ge_37": 1046,
+   "grid_days_ge_37": 0
+  },
+  "station_trends": {
+   "years_used": 15,
+   "first_year": 2010,
+   "last_year": 2024,
+   "trend_ok": false,
+   "early_label": "2010-2019",
+   "warm": {
+    "per_decade": 23.45,
+    "p": 0.1133,
+    "early": 57.2,
+    "late": 66.3
+   },
+   "hot": {
+    "per_decade": 35.6,
+    "p": 0.0925,
+    "early": 47.0,
+    "late": 61.4
+   },
+   "hw": {
+    "per_decade": 0.0,
+    "p": 1.0,
+    "early": 0.5,
+    "late": 0.6
+   },
+   "tmin": {
+    "per_decade": 0.26,
+    "p": 0.0228,
+    "early": 25.1,
+    "late": 25.2
+   },
+   "tmax": {
+    "per_decade": 0.27,
+    "p": 0.4285,
+    "early": 33.6,
+    "late": 33.7
+   },
+   "hottest_day": [
+    "2010-04-14",
+    43.8
+   ]
+  }
+ }
+}

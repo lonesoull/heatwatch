@@ -1,0 +1,12 @@
+site,locality,lat,lon,land_pixels,status,lst_mean_c,builtup_pct,veg_pct,osm_name
+perungudi,Perungudi,12.971,80.2418,3354,ok,42.9,79.0,21.0,"Zone 14 Perungudi, Chennai, Chennai Metropolitan Area, Sholinganallur, Chennai District, T"
+perungudi,Kottivakkam,12.9705,80.2615,2804,ok,41.6,86.0,14.0,"Kottivakkam, Zone 14 Perungudi, Chennai, Chennai Metropolitan Area, Sholinganallur, Chenna"
+perungudi,Palavakkam,12.96,80.256,3388,ok,42.1,83.0,17.0,"Palavakkam, Zone 14 Perungudi, Chennai, Chennai Metropolitan Area, Sholinganallur, Chennai"
+perungudi,Thoraipakkam,12.9502,80.2407,3488,ok,43.0,84.0,16.0,"Thuraipakkam, Chennai, Chennai Metropolitan Area, Sholinganallur, Chennai District, Tamil "
+perungudi,Pallikaranai,12.9305,80.2078,3475,ok,43.2,72.0,28.0,"Pallikaranai, Zone 14 Perungudi, Chennai, Chennai Metropolitan Area, Sholinganallur, Chenn"
+perungudi,Kandanchavadi,12.9629,80.2468,3408,ok,42.7,86.0,14.0,"Kandanchavadi, Ward 185, Zone 14 Perungudi, Chennai, Chennai Metropolitan Area, Sholingana"
+poompuhar,Poompuhar,11.1453,79.8537,2613,ok,40.6,27.0,73.0,"Poompuhar, Sirkali, Mayiladuthurai, Tamil Nadu, 609105, India"
+poompuhar,Vanagiri,11.1335,79.8393,3482,ok,40.6,10.0,90.0,"Vanagiri, Sirkali, Mayiladuthurai, Tamil Nadu, 609105, India"
+poompuhar,Sayavanam,11.1462,79.8303,3503,ok,39.6,1.0,99.0,"Sayavanam, Sirkali, Mayiladuthurai, Tamil Nadu, 609105, India"
+poompuhar,Melaperumpallam,11.1419,79.8103,3486,ok,40.1,1.0,99.0,"Melaperumpallam PHC, Grand Anaicut - Kaveripattinam Road, Sayavanam, Nagapattinam, Mayilad"
+poompuhar,Thiruvengadu,11.1741,79.8097,3493,ok,41.1,4.0,96.0,"Thiruvengadu, Sirkali, Mayiladuthurai, Tamil Nadu, 609114, India"

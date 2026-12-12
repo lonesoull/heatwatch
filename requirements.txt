@@ -1,0 +1,9 @@
+pandas
+numpy
+requests
+openpyxl
+python-docx
+python-pptx
+matplotlib
+rasterio
+pyxform
