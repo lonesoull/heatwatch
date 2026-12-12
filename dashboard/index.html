@@ -4,356 +4,470 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HeatWatch Perungudi Poompuhar</title>
-<meta name="claude:search" content="A heat-resilience monitoring dashboard for two Tamil Nadu sites, Perungudi and Poompuhar. It shows 35 years of heat trends, wet-bulb and heatwave counts, a vulnerability ranking, a household survey and sensor plan, satellite heat-island maps, and a demo project tracker with indicators, Gantt chart, budget and challenge scoring. Clean newspaper-style layout with climate stripes and a daily heat calendar.">
+<meta name="claude:search" content="HeatWatch, a heat-resilience monitoring site for two Tamil Nadu neighbourhoods, Perungudi and Poompuhar. Editorial newspaper-style pages show 35 years of night and day heat trends, a daily heat calendar, satellite heat maps, a vulnerability ranking, a household survey and indoor sensor pilot, and a project tracker with indicators, timeline and budget.">
+<meta name="description" content="Heat-resilience monitoring prototype for Perungudi and Poompuhar: 35 years of weather trends, satellite heat maps, survey and project tracking. By Prince Avinash.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#5b6670,#9aa8b1);--line:light-dark(#d9dee2,#2a3740);--panel:light-dark(#e3ecf0,#18252c);--red:light-dark(#d9480f,#ff7a45);--sea:light-dark(#2e6f8e,#6fb3d2);--hot:#e3120b;--g:light-dark(#15803d,#4ade80);--a:light-dark(#b45309,#fbbf24);--r:light-dark(#b91c1c,#f87171);--demo:light-dark(#fef3c7,#3a2f12)}
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1417);--ink:light-dark(#121212,#e9eef1);--mute:light-dark(#5b6670,#9aa7b0);--faint:light-dark(#8a949c,#6f7c85);
+--line:light-dark(#dde3e7,#25313a);--panel:light-dark(#e3ecf0,#152027);--soft:light-dark(#f4f7f9,#121a1f);
+--red:light-dark(#e3120b,#ff5a4e);--slate:light-dark(#2e6f8e,#6cb2d4);
+--g:light-dark(#2f7d4f,#62cf91);--a:light-dark(#a8660c,#f0b54a);--r:light-dark(#c0362c,#ff7b6e);
+--serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;margin:0 0 .4em}
-h1{font-size:clamp(30px,4.6vw,50px);max-width:22ch}
-h2{font-size:clamp(24px,3vw,34px);margin-top:.2em}
-h3{font-size:19px;font-stretch:100%}
-p{max-width:70ch}
-a{color:var(--sea)}
-.band{padding-block:clamp(24px,3.5vw,56px);padding-inline:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-header{border-top:8px solid var(--hot);padding-block:18px 0}
-.brand{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px;justify-content:space-between}
-.brand b{font:800 22px/1 Archivo,sans-serif;font-stretch:112%}
-.brand span{color:var(--mute);font-size:14px}
-nav{display:flex;gap:4px;overflow-x:auto;margin-top:14px;border-bottom:1px solid var(--line)}
-nav a{flex:none;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;min-height:44px}
-nav a[aria-current=page]{border-color:var(--hot)}
-nav a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-section.view{display:none}section.view.on{display:block}
-.lede{font-size:18px;color:var(--mute);margin-top:0}
-.stripes{display:grid;gap:6px;margin:22px 0 8px}
-.srow{display:grid;grid-template-columns:110px minmax(0,1fr);align-items:center;gap:10px}
-.srow b{font:800 16px Archivo,sans-serif}
-.srow svg{width:100%;height:clamp(70px,11vw,130px);display:block}
-.axis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;font-size:13px;color:var(--mute)}
-.axis div{display:flex;justify-content:space-between}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border-top:3px solid var(--ink);margin-top:26px}
-.kpi{padding:14px 16px 16px 0;border-bottom:1px solid var(--line)}
-.kpi .n{font:800 clamp(32px,4vw,46px)/1 Archivo,sans-serif;font-stretch:112%}
-.kpi .n small{font-size:.45em;color:var(--mute);font-stretch:100%}
-.kpi .t{font-size:14px;color:var(--mute)}
-.p{color:var(--red)}.q{color:var(--sea)}
+html{scroll-padding-top:120px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--slate);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,58px);max-width:18ch}
+h2{font-size:clamp(25px,3vw,34px);max-width:28ch}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:.55em 0;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(20px,4vw)}
+.band{padding-block:clamp(40px,6vw,80px)}
+.band.tight{padding-block:clamp(28px,4vw,48px)}
 .panel{background:var(--panel)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
-.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0 12px}
-select,button{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink)}
-button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.chart{width:100%;height:300px;display:block}
-.chart text{fill:var(--mute);font-size:12px}
-.note{font-size:14px;color:var(--mute)}
-.tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;border:1px solid var(--sea);color:var(--sea);margin:2px 4px 2px 0}
-.demo{background:var(--demo);padding:6px 10px;font-size:14px;border-radius:4px;display:inline-block}
-canvas{width:100%;display:block;image-rendering:pixelated}
-.legend{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute)}
-.legend i{flex:1;height:10px;border-radius:2px;max-width:280px}
-#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:4px 8px;border-radius:4px;display:none;z-index:9}
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:13px;color:var(--mute);font-weight:600}
-td.num{text-align:right;font-variant-numeric:tabular-nums}
-.rag{font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap}
-.rag.Green{color:var(--g)}.rag.Amber{color:var(--a)}.rag.Red{color:var(--r)}
-.bars{display:grid;gap:8px}
-.bar{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:15px}
-.bar .tr{height:18px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
-.bar .tr i{position:absolute;inset:0 auto 0 0;border-radius:3px}
-.bar .tr em{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
-.gantt{display:grid;gap:6px}
-.gr{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.gt{position:relative;height:20px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/21) 100%}
-.gt i{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--sea);opacity:.35}
-.gt b{position:absolute;top:3px;bottom:3px;border-radius:3px;background:var(--sea)}
-.gt .now{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--hot)}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:3px solid var(--ink)}
-.steps div{padding:12px 14px 14px 0;border-bottom:1px solid var(--line)}
-.steps b{display:block;font:800 18px Archivo,sans-serif}
-ul{padding-left:1.2em}li{margin:.2em 0}
+.soft{background:var(--soft)}
+.kick{font:600 14px var(--sans);color:var(--red);margin:0 0 14px}
+.deck{font-size:clamp(17px,1.6vw,20px);line-height:1.5;color:var(--mute);margin-top:16px}
+.note{font-size:13.5px;color:var(--mute);line-height:1.5}
+.rule{border-top:1px solid var(--ink);padding-top:14px}
+.cols2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(28px,4vw,56px)}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,3vw,44px)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+
+/* masthead */
+.mast{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;gap:18px;min-height:62px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.logo b{background:var(--red);color:#fff;font:700 19px/1 var(--serif);padding:9px 11px 8px;letter-spacing:.01em}
+.logo span{font-size:13.5px;color:var(--mute);line-height:1.25}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;padding:10px 12px;min-height:44px;display:flex;align-items:center;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent}
+nav a:hover{color:var(--red)}
+nav a[aria-current=page]{border-color:var(--red);font-weight:600}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+@media(max-width:760px){.mast .wrap{gap:0 12px;padding-top:8px}nav{margin-left:-12px;width:calc(100% + 24px)}.logo span{display:none}}
+
+section.view{display:none}section.view.on{display:block}
+
+/* provenance badges */
+.badge{display:inline-flex;align-items:center;gap:7px;font:600 12.5px/1.3 var(--sans);padding:6px 12px;border-radius:999px;border:1px solid currentColor;vertical-align:middle;max-width:100%}
+.badge::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:currentColor}
+.badge.obs{color:var(--g)}
+.badge.sim{color:var(--a);border-style:dashed}
+.badge.smp{color:var(--mute);border-style:dashed}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.feeds{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:14px;font-size:13px;color:var(--mute)}
+.feeds span::before{content:"→ ";color:var(--slate)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:start}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+.fig{margin:0}
+.fig figcaption{font-size:13.5px;color:var(--mute);margin-top:10px;line-height:1.45}
+.fighead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.fighead h3{font-size:17px}
+
+/* controls */
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px;background:var(--bg);flex-wrap:wrap}
+.seg button{font:500 14.5px var(--sans);border:0;background:transparent;color:var(--ink);padding:8px 13px;min-height:40px;border-radius:6px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+select{font:500 15px var(--sans);min-height:44px;padding:8px 38px 8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a949c' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 13px center;color:var(--ink);appearance:none;-webkit-appearance:none;max-width:100%}
+
+/* dumbbells */
+.db{display:grid;gap:14px}
+.m{padding-top:14px;border-top:1px solid var(--ink)}
+.m h3{font-family:var(--sans);font-size:15px;font-weight:600;line-height:1.35}
+.m .v{font-size:13px;color:var(--mute);margin:2px 0 10px}
+.dr{display:grid;grid-template-columns:84px minmax(0,1fr) 92px;align-items:center;gap:10px;font-size:14px;margin:7px 0}
+.dr .t{position:relative;height:22px}
+.dr .t::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.dr .t i{position:absolute;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;opacity:.45}
+.dr .t b{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%}
+.dr .t b.e{background:var(--bg);border:2px solid}
+.dr .num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.dr .num strong{font-size:16px}
+.p{color:var(--red)}.q{color:var(--slate)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);align-items:center}
+.legend .k{display:inline-flex;align-items:center;gap:6px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block}
+.dot.e{border:2px solid var(--mute);background:var(--bg)}
+.dot.f{background:var(--mute)}
+
+/* big numbers */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0 28px}
+.stats.three{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.stat{border-top:1px solid var(--ink);padding:14px 0 18px}
+.stat .n{font:700 clamp(30px,3.4vw,42px)/1.05 var(--serif);font-variant-numeric:tabular-nums}
+.stat .n small{font:500 15px var(--sans);color:var(--mute);margin-left:4px}
+.stat .l{font-size:14px;color:var(--mute);margin-top:6px;line-height:1.4}
+.pair{display:flex;flex-direction:column;gap:2px}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:38px minmax(0,1fr);gap:8px}
+.cal .yrs{position:relative;font-size:12px;color:var(--faint)}
+.cal .yrs span{position:absolute;right:0;transform:translateY(-50%)}
+canvas{width:100%;display:block;border-radius:3px}
+.months{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin:6px 0 0 46px}
+.scale{display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--mute);margin:10px 0 0 46px}
+.scale{flex-wrap:wrap}.scale i{flex:1 1 140px;max-width:260px;min-width:120px;height:8px;border-radius:4px}.scale em{font-style:normal;flex-basis:100%}@media(min-width:700px){.scale em{flex-basis:auto}}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font:500 13px var(--sans);padding:5px 9px;border-radius:5px;display:none;z-index:30}
+
+/* charts */
+svg.chart{width:100%;height:320px;display:block;overflow:visible}
+svg.chart text{fill:var(--faint);font:12px var(--sans)}
+svg.chart text.lab{font-weight:600;font-size:13px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}@media(min-width:700px){.chips{flex-wrap:wrap}}
+.chips button{flex:none;font:500 14px var(--sans);border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 13px;min-height:40px;border-radius:999px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* stripes */
+.stripes{display:grid;gap:8px}
+.srow{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px;font-weight:600;font-size:14px}
+.srow svg{width:100%;height:clamp(56px,7vw,92px);display:block;border-radius:3px}
+.saxis{display:flex;justify-content:space-between;font-size:12px;color:var(--faint);margin-left:104px}
+
+/* bars */
+.bars{display:grid;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:14.5px}
+.bar .tr{height:12px;background:var(--line);border-radius:6px;position:relative}
+.bar .tr i{position:absolute;inset:0 auto 0 0;border-radius:6px}
+.bar .tr em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--ink)}
+.bar .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.pill{display:inline-block;font:600 11.5px/1 var(--sans);padding:4px 7px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.pill.hi{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.pill.ok{background:color-mix(in srgb,var(--slate) 14%,transparent);color:var(--slate)}
+
+/* tables */
 .scroll{overflow-x:auto}
-footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.srow,.axis{grid-template-columns:78px minmax(0,1fr)}.bar{grid-template-columns:minmax(0,110px) minmax(0,1fr) 48px}.gr{grid-template-columns:minmax(0,120px) minmax(0,1fr)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+table{border-collapse:collapse;width:100%;font-size:14.5px}
+th{font:600 12.5px var(--sans);color:var(--mute);text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+td .sub{font-size:13px;color:var(--mute);margin-top:2px}
+.st{display:inline-flex;align-items:center;gap:6px;font-weight:600;white-space:nowrap}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.st.Green{color:var(--g)}.st.Amber{color:var(--a)}.st.Red{color:var(--r)}.st.Grey{color:var(--faint)}
+.prog{position:relative;height:8px;background:var(--line);border-radius:4px;min-width:90px;margin-top:6px}
+.prog i{position:absolute;inset:0 auto 0 0;border-radius:4px;background:var(--ink)}
+.prog em{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.tick{color:var(--g);font-weight:700}
+
+/* gantt */
+.gantt{display:grid;gap:7px}
+.gr{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:14px;align-items:center;font-size:14px}
+.gt{position:relative;height:18px;background:linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/calc(100%/21) 100%}
+.gt i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:color-mix(in srgb,var(--slate) 28%,transparent)}
+.gt b{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--slate)}
+.gt .now{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--red)}
+.gaxis{position:relative;height:18px;font-size:12px;color:var(--faint)}
+
+/* timeline bar of elapsed time */
+.elapsed{height:10px;border-radius:5px;background:var(--line);position:relative;max-width:520px;margin:10px 0 4px}
+.elapsed i{position:absolute;inset:0 auto 0 0;background:var(--red);border-radius:5px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 28px}
+.steps div{border-top:1px solid var(--ink);padding:14px 0 18px;font-size:14.5px;color:var(--mute);line-height:1.5}
+.steps b{display:block;color:var(--ink);font:600 17px/1.3 var(--serif);margin-bottom:4px}
+ul.clean{padding-left:1.1em;margin:.5em 0}ul.clean li{margin:.35em 0;max-width:68ch}
+
+/* maps */
+.maps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,40px)}
+.maps img{width:100%;display:block;border-radius:3px}
+
+footer{background:#121212;color:#c9d1d6;font-size:14px}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px}
+footer b{color:#fff;font:700 18px var(--serif)}
+footer p{max-width:none}
+
+@media(max-width:600px){
+ table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute);font-size:12.5px}
+ .stack td:empty{display:none}
+ .bar{grid-template-columns:minmax(0,118px) minmax(0,1fr) 46px;font-size:14px}
+ .gr{grid-template-columns:1fr;gap:4px}.gaxis{display:none}
+ .dr{grid-template-columns:70px minmax(0,1fr) 84px}
+ .srow{grid-template-columns:76px minmax(0,1fr)}.saxis{margin-left:88px}
+ svg.chart{height:280px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header class="band" style="padding-bottom:0">
+<header class="mast">
 <div class="wrap">
-<div class="brand"><b>HeatWatch</b><span>Perungudi (Chennai) and Poompuhar (Mayiladuthurai) · independent prototype by Prince Avinash, not an MSSRF product</span></div>
+<a class="logo" href="#hazard"><b>HeatWatch</b><span>Perungudi &amp; Poompuhar<br>heat-resilience monitor</span></a>
 <nav aria-label="Sections">
-<a href="#hazard">1 Heat hazard</a><a href="#vulnerability">2 Who is most at risk</a><a href="#field">3 Field monitoring</a><a href="#project">4 Project tracking</a><a href="#methods">Methods and data</a>
+<a href="#hazard">Heat hazard</a><a href="#vulnerability">Who is at risk</a><a href="#field">Field monitoring</a><a href="#project">Project tracker</a><a href="#methods">Methods</a>
 </nav>
 </div>
 </header>
 
 <main>
+<!-- ============================================================ HAZARD -->
 <section class="view" id="v-hazard">
-<div class="band"><div class="wrap">
-<h1 id="hh1">Nights are no longer cooling down: warm nights have doubled at both sites since the 1990s</h1>
-<p class="lede">Each stripe is one year, 1991–2025, coloured by how far its average night-time minimum sat above or below the 1991–2020 normal. Source: ERA5-Land hourly reanalysis (about 9 km grid), checked against ERA5 and NASA POWER.</p>
-<div class="stripes" id="stripes"></div>
-<div class="axis"><span></span><div><span>1991</span><span>2008</span><span>2025</span></div></div>
-<div class="kpis" id="kpis"></div>
+<div class="band"><div class="wrap hero">
+<div>
+<p class="kick">Heat hazard · 35 years of hourly weather</p>
+<h1>Nights are no longer cooling down</h1>
+<p class="deck" id="herodeck"></p>
+<div class="db" id="herodb" style="margin-top:26px"></div>
+<div class="badges"><span class="badge obs">Observed data</span></div>
+</div>
+<figure class="fig">
+<div class="fighead">
+<h3 id="calh">Every night since 1991</h3>
+<div class="seg" role="group" aria-label="Site"><button id="c-perungudi" aria-pressed="true">Perungudi</button><button id="c-poompuhar" aria-pressed="false">Poompuhar</button></div>
+</div>
+<div class="cal"><div class="yrs" id="calyrs"></div><canvas id="cal" height="320" aria-label="Daily heat calendar, one row per year"></canvas></div>
+<div class="months"><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div>
+<div class="scale" id="clegend"></div>
+<figcaption>One row per year, one column per day. The calendar shows the night-time minimum by default; switch the measure below. Hover over a day to read its value.
+<span style="display:block;margin-top:10px"><select id="cmetric" aria-label="Calendar measure"><option value="tmin">Night-time minimum</option><option value="tw">Daily maximum wet-bulb</option><option value="tmax">Daily maximum temperature</option><option value="hi">Daily maximum heat index</option></select></span></figcaption>
+</figure>
 </div></div>
 
-<div class="band panel"><div class="wrap">
-<h2>Year by year</h2>
-<div class="ctl">
-<label for="metric">Measure</label>
-<select id="metric"></select>
-</div>
-<svg class="chart" id="trend" role="img" aria-label="Annual trend chart for both sites"></svg>
+<div class="band soft"><div class="wrap">
+<div class="head"><div><p class="kick">What changed</p><h2>Four ways to measure the heat, 1990s against the last ten years</h2></div>
+<div class="legend"><span class="k"><i class="dot e"></i>1991–2000 average</span><span class="k"><i class="dot f"></i>2016–2025 average</span></div></div>
+<div class="cols2" id="dbgrid"></div>
+</div></div>
+
+<div class="band"><div class="wrap">
+<div class="head"><div><p class="kick">Year by year</p><h2 id="trendh">Warm nights, every year since 1991</h2></div></div>
+<div class="chips" id="metric" role="group" aria-label="Measure"></div>
+<svg class="chart" id="trend" role="img" aria-label="Annual values for both sites" style="margin-top:18px"></svg>
 <p class="note" id="trendnote"></p>
-<span class="tag">→ feeds: progress report context</span><span class="tag">→ feeds: slides 1–3</span>
+<div class="feeds"><span>Progress report context</span><span>Summary slides 1–3</span></div>
 </div></div>
 
-<div class="band"><div class="wrap">
-<h2>Every day since 1991, at a glance</h2>
-<p>Each row is a year, with 1991 at the top and 2026 at the bottom. Each column is a day, from January to December. Compare the top rows (1990s) with the bottom rows (2020s). Hover over a cell to see its date and value.</p>
-<div class="ctl">
-<button id="c-perungudi" aria-pressed="true">Perungudi</button>
-<button id="c-poompuhar" aria-pressed="false">Poompuhar</button>
-<select id="cmetric" aria-label="Calendar measure">
-<option value="tmin">Night-time minimum (°C)</option>
-<option value="tw">Daily max wet-bulb (°C)</option>
-<option value="tmax">Daily max temperature (°C)</option>
-<option value="hi">Daily max heat index (°C)</option>
-</select>
-</div>
-<canvas id="cal" height="300" aria-label="Daily heat calendar"></canvas>
-<div class="axis" style="grid-template-columns:1fr;margin-top:4px"><div><span>Jan</span><span>Apr</span><span>Jul</span><span>Oct</span><span>Dec</span></div></div>
-<div class="legend" id="clegend"></div>
-</div></div>
-
-<div class="band panel"><div class="wrap grid2">
+<div class="band panel"><div class="wrap cols2">
+<figure class="fig">
+<h3 style="margin-bottom:14px">Each year's night-time minimum against the 1991–2020 normal</h3>
+<div class="stripes" id="stripes"></div>
+<div class="saxis"><span>1991</span><span>2008</span><span>2025</span></div>
+<figcaption>Blue years were cooler than normal at night, red years warmer.</figcaption>
+</figure>
 <div>
-<h2>Why wet-bulb matters on the coast</h2>
-<p>Wet-bulb temperature is the lowest temperature sweat can cool you to. Above about 31 °C, even a healthy person resting in the shade struggles to shed heat, and for older people the safe limit is lower. Humid Poompuhar rarely tops 37 °C in the air, yet its days with wet-bulb at or above 28 °C, a level of high heat stress for heavy outdoor work, rose <b class="q" id="twdq"></b>, a significant trend. In Perungudi the change is smaller and not significant (<span id="twdp"></span>).</p>
-<p>Highest wet-bulb on record in the grid data: <span id="twrec"></span>.</p>
-<span class="tag">→ feeds: Validation rules (Tw ≤ T)</span><span class="tag">→ feeds: heat-alert thresholds</span>
-</div>
-<div>
-<h2>Daytime heat: already high, and rising at Chennai's weather station</h2>
+<h3>Daytime heat: already high, and rising at Chennai's weather station</h3>
 <p id="nights"></p>
-<p class="note">Honest reporting means keeping the results that don't fit the story.</p>
+<h3 style="margin-top:26px">Why wet-bulb temperature matters on this coast</h3>
+<p>Wet-bulb temperature is the lowest temperature sweat can cool you to. Above about 31 °C even a healthy person resting in the shade struggles to shed heat, and the safe limit is lower for older people. In Poompuhar, days at or above 28 °C wet-bulb, a level of high heat stress for heavy outdoor work, rose <b class="q" id="twdq"></b>, a significant trend. In Perungudi the change, <span id="twdp"></span>, is not significant. Highest wet-bulb in the grid data: <span id="twrec"></span>.</p>
+<div class="feeds"><span>Heat-alert thresholds</span><span>Validation rule: wet-bulb never above air temperature</span></div>
 </div>
 </div></div>
 
 <div class="band"><div class="wrap">
-<h2>Data checks passed before any analysis</h2>
-<div class="steps" id="checks"></div>
-<h3 style="margin-top:24px">Does the trend hold in other datasets?</h3>
-<div class="scroll"><table class="stack" id="rob"><thead><tr><th>Site</th><th>Dataset</th><th>Warm nights a year, 1990s → 2016–25</th><th>Hot days a year, 1990s → 2016–25</th></tr></thead><tbody></tbody></table></div>
-<p class="note">✔ marks a significant trend (Mann-Kendall p &lt; 0.05). The weather series uses one model (ERA5-Land) for the whole period. Open-Meteo's default setting switches to a different model after 2016, which creates a false jump in daytime heat; an earlier draft of this analysis fell into that trap. Station rows use NOAA records for the nearest IMD stations and compare the first ten complete years with 2016–2025.</p>
-<h3 style="margin-top:24px">The grid underestimates the hottest days</h3>
-<div class="scroll"><table class="stack" id="stn"><thead><tr><th>Station</th><th>Distance</th><th>Daily max, grid minus station</th><th>Hottest 1% of days, station vs grid</th><th>Days ≥ 37 °C, station vs grid</th></tr></thead><tbody></tbody></table></div>
-<p class="note">Each station is compared with ERA5-Land at the station's own location (NOAA Global Summary of the Day). Because the grid runs cooler on the hottest days, every danger-day count on this page is conservative.</p>
+<p class="kick">How we know</p>
+<h2>Checked against three datasets and four weather stations</h2>
+<div class="stats" id="checks" style="margin-top:26px"></div>
+<div class="cols2" style="margin-top:36px">
+<div>
+<h3>Does the night-time trend hold everywhere?</h3>
+<div class="scroll" style="margin-top:12px"><table class="stack" id="rob"><thead><tr><th>Site</th><th>Dataset</th><th class="num">Warm nights</th><th class="num">Hot days</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Average per year, first ten years against 2016–2025. <span class="tick">✓</span> marks a significant trend (Mann-Kendall p &lt; 0.05). The series uses one model, ERA5-Land, for the whole period: the weather service's default switches models after 2016, which creates a false jump in daytime heat. An earlier draft of this analysis caught and fixed exactly that.</p>
+</div>
+<div>
+<h3>The grid underestimates the hottest days</h3>
+<div class="scroll" style="margin-top:12px"><table class="stack" id="stn"><thead><tr><th>Station</th><th class="num">Daily max, grid minus station</th><th class="num">Hottest 1% of days</th><th class="num">Days ≥ 37 °C</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Each NOAA station record is compared with ERA5-Land at the station's own location. Hottest days: station vs grid. Because the grid runs cooler on the hottest days, every danger-day count on this site is conservative.</p>
+</div>
+</div>
 </div></div>
 </section>
 
+<!-- ============================================================ VULNERABILITY -->
 <section class="view" id="v-vulnerability">
 <div class="band"><div class="wrap">
-<h1 id="hvih">Vulnerability ranking by locality</h1>
-<p class="lede">The Heat Vulnerability Index (0–100) combines exposure (surface heat, built-up land), sensitivity (people aged 60+, children aged 0–6, outdoor workers) and low coping capacity (heat-trapping roofs, no fan or cooler, little tree cover). Localities are ranked within their own site.</p>
-<p class="demo">Mixed inputs. Exposure (surface temperature, built-up share) and green cover are REAL Landsat values for a 1 km circle around each locality. Age, outdoor work, roof and fan shares come from the SIMULATED survey (2–5 households a locality) until Census tables or the real survey replace them.</p>
-<div class="grid2" style="margin-top:20px">
-<div><h3 class="p">Perungudi</h3><div class="bars" id="hvi-p"></div></div>
-<div><h3 class="q">Poompuhar</h3><div class="bars" id="hvi-q"></div></div>
-</div>
-<div class="steps" style="margin-top:30px">
-<div><b>Exposure 40%</b>surface temperature, built-up share</div>
-<div><b>Sensitivity 35%</b>60+, aged 0–6, outdoor workers</div>
-<div><b>Coping gap 25%</b>roof type, no fan or cooler, tree cover</div>
-<div><b>Rank → action</b>60% of the survey sample and first pilots go to "High" localities</div>
-</div>
-<p><span class="tag">→ feeds: survey sampling frame</span><span class="tag">→ feeds: Indicator 2.3</span><span class="tag">→ feeds: HVI atlas (D6)</span></p>
+<p class="kick">Who is at risk · satellite and survey</p>
+<h1 id="lsth" style="max-width:22ch">Where the ground runs hottest</h1>
+<p class="deck" id="lstlede"></p>
+<div class="badges"><span class="badge obs">Observed: Landsat 8/9, 30 m</span></div>
+<div class="maps" id="lstmaps" style="margin-top:30px"></div>
+<p class="note" style="margin-top:16px">Median land surface temperature of cloud-free March–June scenes, 2021–2026. Land cover classified from NDVI and MNDWI; "water and wetland" includes the sea. Surface temperature measures the ground, not the air, so it runs hotter than air temperature. Landsat imagery courtesy of the U.S. Geological Survey; locality positions © OpenStreetMap contributors.</p>
 </div></div>
+
 <div class="band panel"><div class="wrap">
-<h2 id="lsth">Satellite heat-island map</h2>
-<p id="lstlede"></p>
-<div class="grid2" id="lstmaps"></div>
-<p class="note">Source: Landsat 8/9 Collection 2 Level-2 surface temperature (Landsat imagery courtesy of the U.S. Geological Survey), accessed through Microsoft Planetary Computer, 30 m. Locality positions © OpenStreetMap contributors (ODbL). Each pixel is the median of cloud-free March–June scenes from 2021–2026. Land cover is classified from NDVI and MNDWI; "water and wetland" includes the sea. Surface temperature measures the ground, not the air, so it runs hotter than air temperature.</p>
-<span class="tag">→ feeds: exposure column of the vulnerability index</span><span class="tag">→ feeds: logframe baseline (surface temperature around pilot homes)</span>
+<div class="head"><div><p class="kick">Heat Vulnerability Index</p><h2 id="hvih">Vulnerability ranking by locality</h2></div>
+<div class="badges" style="margin:0"><span class="badge obs">Exposure: observed</span><span class="badge sim">Sensitivity: simulated</span></div></div>
+<p class="deck" style="margin-top:0">A 0–100 score that combines exposure (surface heat, built-up land), sensitivity (people aged 60+, children aged 0–6, outdoor workers) and low coping capacity (heat-trapping roofs, no fan or cooler, little green cover). Localities are ranked within their own site.</p>
+<div class="cols2" style="margin-top:26px">
+<div><h3 class="p" style="margin-bottom:14px">Perungudi</h3><div class="bars" id="hvi-p"></div></div>
+<div><h3 class="q" style="margin-bottom:14px">Poompuhar</h3><div class="bars" id="hvi-q"></div></div>
+</div>
+<p class="note" style="margin-top:18px">Exposure and green cover are real Landsat values for a 1 km circle around each OpenStreetMap locality point. Age, outdoor work, roof and fan shares come from the simulated survey (2–5 households a locality) until Census tables or the real survey replace them.</p>
 </div></div>
-<div class="band"><div class="wrap grid2">
-<div>
-<h2>Next: locality-level exposure</h2>
-<p>Once locality boundaries are digitised, mean surface temperature per locality replaces the illustrative exposure values above. The Earth Engine script that does this is in the package.</p>
+
+<div class="band"><div class="wrap">
+<h2 style="margin-bottom:22px">How the index turns data into decisions</h2>
+<div class="steps">
+<div><b>Exposure, 40%</b>Surface temperature and built-up share, from Landsat.</div>
+<div><b>Sensitivity, 35%</b>Share of people aged 60+, aged 0–6, and working outdoors.</div>
+<div><b>Coping gap, 25%</b>Heat-trapping roofs, no fan or cooler, little green cover.</div>
+<div><b>Rank to action</b>60% of the survey sample and the first cooling pilots go to "High" localities.</div>
 </div>
-<div>
-<h2>How the index is calculated</h2>
-<p>For each indicator: (value − site minimum) ÷ (site maximum − site minimum). Tree cover is inverted. The domain averages are weighted and multiplied by 100. The weights can be changed in the workbook and every rank updates.</p>
-</div>
+<p class="note">Each indicator is scaled 0–1 within its site ((value − minimum) ÷ (maximum − minimum)); green cover is inverted. Domain averages are weighted and multiplied by 100. The weights are editable in the workbook and every rank updates.</p>
+<div class="feeds"><span>Survey sampling frame</span><span>Indicator 2.3</span><span>Vulnerability atlas (D6)</span></div>
 </div></div>
 </section>
 
+<!-- ============================================================ FIELD -->
 <section class="view" id="v-field">
 <div class="band"><div class="wrap">
-<h1>A 10-minute household survey, built so the data arrives clean</h1>
-<p class="lede">Built for KoBoToolbox as an XLSForm with 24 questions, and validated at the point of entry so impossible answers can't be saved.</p>
-<div class="steps">
-<div><b>Consent first</b>No names, phone numbers or house numbers are recorded. Refusal ends the form.</div>
-<div><b>Anonymous ID</b>PER-/POO- followed by a random code, created on the device</div>
-<div><b>Checks on entry</b>Age counts can't exceed household size, ranges are enforced, "none" can't be combined with other answers</div>
-<div><b>One codebook</b>The same variable names in KoBo, Excel and this dashboard</div>
-</div>
-<div class="grid2" style="margin-top:28px">
-<div>
-<h3>What it measures</h3>
-<ul>
-<li>Household make-up: size, members aged 60+ and 0–6, outdoor workers</li>
-<li>The home: roof material, which floor, cross-ventilation</li>
-<li>Coping: cooling devices, power cuts, coping actions, extra cooling spend (₹)</li>
-<li>Impact: day and night heat rating, nights of disturbed sleep, symptoms, work days lost</li>
-<li>Reach: whether a heat warning was received, interest in a cooling pilot</li>
-</ul>
-</div>
-<div>
-<h3>Status</h3>
-<p>The form is ready to upload to KoBoToolbox. Until real interviews come in, 30 simulated households in the exact KoBo export format run through the same cleaning, workbook and dashboard steps, so the pipeline is tested end to end.</p>
-<span class="tag">→ feeds: Indicator 1.3</span><span class="tag">→ feeds: D4 dataset and codebook</span>
-</div>
+<p class="kick">Field monitoring · household survey</p>
+<h1 style="max-width:20ch">A 10-minute survey, built so the data arrives clean</h1>
+<p class="deck">Built for KoBoToolbox as an XLSForm with 24 questions, with the consent script on screen and checks at the point of entry, so impossible answers can't be saved.</p>
+<div class="steps" style="margin-top:30px">
+<div><b>Consent first</b>No names, phone numbers or house numbers. A refusal ends the form.</div>
+<div><b>Anonymous ID</b>PER- or POO- and a random code, created on the phone.</div>
+<div><b>Checks on entry</b>Age counts can't exceed household size; ranges enforced; "none" can't be combined.</div>
+<div><b>One codebook</b>The same variable names in KoBo, Excel and this site.</div>
 </div>
 </div></div>
+
+<div class="band soft"><div class="wrap">
+<div class="head"><div><p class="kick">Survey results</p><h2 id="svh">Survey results</h2></div><div class="badges" style="margin:0"><span class="badge sim">Simulated: pipeline test, not field data</span></div></div>
+<div class="stats three" id="svk"></div>
+<div class="cols2" style="margin-top:32px">
+<div><h3 style="margin-bottom:14px">Homes rating their nights hot (4–5 of 5), by roof</h3><div class="bars" id="svroof"></div><p class="note" id="svroofn"></p></div>
+<div><h3 style="margin-bottom:14px">Heat symptoms reported, number of households</h3><div class="bars" id="svsym"></div></div>
+</div>
+<p class="note" id="svqc" style="margin-top:20px"></p>
+</div></div>
+
 <div class="band"><div class="wrap">
-<h2 id="svh">Survey results</h2>
-<p class="demo">SIMULATED responses from 30 households, generated from written assumptions to test the pipeline. Not field data: the real KoBo export replaces them with no code changes.</p>
-<div class="kpis" id="svk"></div>
-<div class="grid2" style="margin-top:24px">
-<div><h3>Homes rating their nights hot (4–5 of 5), by roof</h3><div class="bars" id="svroof"></div><p class="note" id="svroofn"></p></div>
-<div><h3>Heat symptoms reported, number of households</h3><div class="bars" id="svsym"></div></div>
+<div class="head"><div><p class="kick">Indoor sensor pilot</p><h2 id="snh">Indoor sensor pilot</h2></div><div class="badges" style="margin:0"><span class="badge sim">Simulated indoors</span><span class="badge obs">Observed outdoor weather</span></div></div>
+<div class="fighead">
+<div class="legend"><span class="k"><i class="dot" style="background:var(--red)"></i>Plain asbestos roof</span><span class="k"><i class="dot" style="background:var(--slate)"></i>Same roof, reflective coating</span><span class="k" style="gap:8px"><svg width="22" height="4"><line x1="0" y1="2" x2="22" y2="2" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></svg>Outdoor air</span></div>
+<div class="seg" role="group" aria-label="Pair"><button id="sp-perungudi" aria-pressed="true">Perungudi pair</button><button id="sp-poompuhar" aria-pressed="false">Poompuhar pair</button></div>
 </div>
-<p class="note" id="svqc"></p>
-<span class="tag">→ feeds: Survey_Summary sheet</span><span class="tag">→ feeds: Indicator 1.3 baseline</span>
-</div></div>
-<div class="band panel"><div class="wrap">
-<h2 id="snh">Indoor sensor pilot</h2>
-<p class="demo">SIMULATED indoor readings from a heat-balance model, driven by REAL outdoor weather for 1–14 May 2026. This shows what the pilot would produce; real loggers replace the model.</p>
-<div class="ctl"><button id="sp-perungudi" aria-pressed="true">Perungudi pair</button><button id="sp-poompuhar" aria-pressed="false">Poompuhar pair</button></div>
-<p style="display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 4px;font-weight:600;font-size:14px"><span class="p">● Plain roof</span><span class="q">● Coated roof</span><span style="color:var(--mute)">- - Outdoor air</span></p>
 <svg class="chart" id="sensor" role="img" aria-label="Average indoor and outdoor temperature through the day"></svg>
-<p class="note">Average temperature by hour of day, 1–14 May 2026: plain asbestos roof, the same roof with a reflective coating, and outdoor air.</p>
-<div class="kpis" id="snk"></div>
+<p class="note">Average temperature by hour of day, 1–14 May 2026. Indoor readings come from a heat-balance model driven by real outdoor weather; real loggers replace the model.</p>
+<div class="stats" id="snk" style="margin-top:24px"></div>
 </div></div>
-<div class="band"><div class="wrap grid2">
+
+<div class="band panel"><div class="wrap cols2">
 <div>
-<h2>How the sensor pilot works</h2>
-<p>An ESP32 board with a DHT22 temperature and humidity sensor costs about ₹500, or about ₹960 a kit with case and power supply. It logs every 10 minutes and uploads over Wi-Fi or a phone hotspot. Pairs of similar homes are compared, one with a cooling solution and one without. The result is the indoor peak temperature reduction (Indicator 1.2), measured rather than self-reported.</p>
-<span class="tag">→ feeds: Cooling Challenge pilot evaluation</span><span class="tag">→ feeds: vendor sheet C-003</span>
+<h3>How the sensor pilot works</h3>
+<p>An ESP32 board with a DHT22 temperature and humidity sensor costs about ₹500, or about ₹960 a kit with a case and power supply. It logs every 10 minutes and uploads over Wi-Fi or a phone hotspot. Pairs of similar homes are compared, one with a cooling solution and one without, giving the indoor peak reduction for Indicator 1.2: measured, not self-reported.</p>
+<div class="feeds"><span>Cooling Challenge pilot evaluation</span><span>Vendor sheet C-003</span></div>
 </div>
 <div>
 <h3>Sensor data rules</h3>
-<ul>
-<li>RH from 0 to 100%, and temperature from 15 to 50 °C, otherwise the reading is flagged</li>
+<ul class="clean">
+<li>Humidity 0–100% and temperature 15–50 °C, otherwise the reading is flagged</li>
 <li>A gap of more than 30 minutes is logged as missing, never filled</li>
-<li>Each unit is checked side by side with the others before deployment, with an offset recorded per unit</li>
-<li>Readings are linked to the household ID only, never to an address</li>
+<li>Every unit is checked side by side before deployment, with an offset recorded per unit</li>
+<li>Readings link to the household code only, never to an address</li>
 </ul>
 <p class="note" id="snqc"></p>
 </div>
 </div></div>
 </section>
 
+<!-- ============================================================ PROJECT -->
 <section class="view" id="v-project">
 <div class="band"><div class="wrap">
-<h1 id="ph1">Project tracker</h1>
-<p class="demo">Demo data showing how the tracker works. These are not MSSRF figures. Every status is calculated by a formula in the Excel workbook.</p>
-<p class="lede" id="pelapsed"></p>
-<h2 style="margin-top:20px">Indicators: target vs actual</h2>
-<div class="scroll"><table class="stack" id="ind"><thead><tr><th>Code</th><th>Indicator</th><th>Baseline</th><th>Target</th><th>Actual</th><th>Progress</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="kick">Project tracker</p>
+<h1 id="ph1" style="max-width:22ch">Project tracker</h1>
+<div class="badges"><span class="badge smp">Sample data: shows how the tracker works, not MSSRF figures</span></div>
+<div class="elapsed" aria-hidden="true"><i id="elbar"></i></div>
+<p class="note" id="pelapsed"></p>
+<h2 style="margin:34px 0 14px;font-size:24px">Indicators: target against actual</h2>
+<div class="scroll"><table class="stack" id="ind"><thead><tr><th>Indicator</th><th class="num">Baseline</th><th class="num">Target</th><th class="num">Actual</th><th>Progress vs time elapsed</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Bar: progress towards the target. Red tick: share of project time passed. Status compares the two; every status is a formula in the Excel workbook.</p>
 </div></div>
-<div class="band panel"><div class="wrap">
-<h2>Activities</h2>
-<p class="note">Faint bar: planned period. Solid bar: share complete. Red line: today.</p>
+
+<div class="band soft"><div class="wrap">
+<h2 style="margin-bottom:6px;font-size:24px">Activities</h2>
+<p class="note" style="margin-bottom:18px">Light bar: planned period. Solid bar: share complete. Red line: today.</p>
 <div class="gantt" id="gantt"></div>
 </div></div>
-<div class="band"><div class="wrap grid2">
+
+<div class="band"><div class="wrap cols2">
 <div>
-<h2>Budget: spent vs planned</h2>
-<p class="note">Bar: share of the line spent. Black tick: the share of project time passed.</p>
+<h2 style="font-size:24px">Budget: spent against plan</h2>
+<p class="note" style="margin-bottom:16px">Bar: share of each line spent. Black tick: share of project time passed.</p>
 <div class="bars" id="budget"></div>
 </div>
 <div>
-<h2>Cooling Solutions Challenge</h2>
-<p class="note">Weighted score out of 100: impact 30%, affordability 25%, feasibility 20%, scalability 15%, community fit 10%.</p>
+<h2 style="font-size:24px">Cooling Solutions Challenge</h2>
+<p class="note" style="margin-bottom:16px">Weighted score out of 100: impact 30%, affordability 25%, feasibility 20%, scalability 15%, community fit 10%.</p>
 <div class="bars" id="chal"></div>
 </div>
 </div></div>
-<div class="band panel"><div class="wrap grid2">
+
+<div class="band panel"><div class="wrap cols2">
 <div>
-<h2>Contracts and vendors</h2>
-<div class="scroll"><table class="stack" id="con"><thead><tr><th>Contract</th><th>Service</th><th>Value ₹</th><th>Paid</th><th>Alert</th></tr></thead><tbody></tbody></table></div>
+<h2 style="font-size:24px;margin-bottom:12px">Contracts and vendors</h2>
+<div class="scroll"><table class="stack" id="con"><thead><tr><th>Contract</th><th class="num">Value ₹</th><th class="num">Paid</th><th>Alert</th></tr></thead><tbody></tbody></table></div>
 </div>
 <div>
-<h2>Deliverables</h2>
-<div class="scroll"><table class="stack" id="del"><thead><tr><th>#</th><th>Deliverable</th><th>Due</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+<h2 style="font-size:24px;margin-bottom:12px">Deliverables</h2>
+<div class="scroll"><table class="stack" id="del"><thead><tr><th>Deliverable</th><th>Due</th><th>Status</th></tr></thead><tbody></tbody></table></div>
 </div>
 </div></div>
 </section>
 
+<!-- ============================================================ METHODS -->
 <section class="view" id="v-methods">
-<div class="band"><div class="wrap grid2">
+<div class="band"><div class="wrap">
+<p class="kick">Methods and data</p>
+<h1 style="max-width:20ch">How every number on this site was made</h1>
+<div class="cols2" style="margin-top:34px">
 <div>
-<h1>Methods and data</h1>
 <h3>Sources</h3>
-<ul>
-<li>ERA5-Land hourly reanalysis (ECMWF, 0.1°), via the Open-Meteo archive API with the model fixed to era5_land, 1991 to Nov 2026. Grid cells: 13.00° N 80.20° E for Perungudi, 11.10° N 79.80° E for Poompuhar</li>
-<li>Cross-checks: ERA5 (0.25°), NASA POWER daily (0.5°), and four weather stations (NOAA Global Summary of the Day): Chennai airport, Chennai Nungambakkam, Karaikal, Nagapattinam</li>
-<li>NASA POWER daily data as an independent cross-check</li>
-<li>Landsat 8/9 Collection 2 Level-2 surface temperature via Microsoft Planetary Computer: 43 and 45 cloud-free March–June scenes, 2021–2026</li>
-<li>Planned: Census 2011 Primary Census Abstract; household survey</li>
+<ul class="clean">
+<li>ERA5-Land hourly reanalysis (ECMWF, 0.1°) via the Open-Meteo archive API, model fixed to ERA5-Land, 1991 to November 2026. Grid cells 13.00° N 80.20° E (Perungudi) and 11.10° N 79.80° E (Poompuhar).</li>
+<li>Cross-checks: ERA5 (0.25°), NASA POWER daily (0.5°), and four NOAA weather-station records: Chennai airport, Chennai Nungambakkam, Karaikal, Nagapattinam.</li>
+<li>Landsat 8/9 Collection 2 Level-2 surface temperature via Microsoft Planetary Computer: 43 and 45 cloud-free March–June scenes, 2021–2026.</li>
+<li>Planned: Census 2011 Primary Census Abstract; the real household survey and indoor loggers.</li>
 </ul>
-<h3>Definitions</h3>
-<ul>
-<li><b>IMD heatwave (coastal stations):</b> Tmax ≥ 37 °C and ≥ 4.5 °C above normal; counted only in runs of 2 or more days. IMD defines no separate severe category for coastal stations.</li>
-<li><b>Hot day / warm night:</b> above the 90th percentile of 1991–2020 for that calendar day, using a 31-day window.</li>
-<li><b>Heat index:</b> US NWS Rothfusz regression with humidity adjustments, calculated hourly; the daily maximum is kept. 41 °C (105 °F) is where 'danger' starts in the classic NWS chart.</li>
-<li><b>Wet-bulb:</b> Stull (2011), calculated hourly; the daily maximum is kept. Error under 1 °C for this climate.</li>
-<li><b>Trend:</b> Sen's slope with the Mann-Kendall significance test (p &lt; 0.05).</li>
+<h3 style="margin-top:24px">Definitions</h3>
+<ul class="clean">
+<li><b>IMD heatwave, coastal stations:</b> maximum ≥ 37 °C and ≥ 4.5 °C above normal, in runs of two or more days.</li>
+<li><b>Warm night, hot day:</b> above the 1991–2020 90th percentile for that calendar day (31-day window).</li>
+<li><b>Heat index:</b> US NWS Rothfusz regression, hourly, daily maximum kept; 41 °C (105 °F) starts "danger" in the classic NWS chart.</li>
+<li><b>Wet-bulb:</b> Stull (2011), hourly, daily maximum kept; error under 1 °C for this climate.</li>
+<li><b>Trend:</b> Sen's slope with the Mann-Kendall test; a finding needs the same direction in independent datasets.</li>
 </ul>
 </div>
 <div>
-<h3>Data sources and credits</h3>
-<ul>
-<li>Contains modified Copernicus Climate Change Service information, 1991–2026 (ERA5-Land and ERA5). Neither the European Commission nor ECMWF is responsible for any use of this information.</li>
-<li>Weather data accessed through <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).</li>
-<li>Data obtained from the NASA Langley Research Center POWER Project, funded through the NASA Earth Science Directorate Applied Science Program.</li>
-<li>Station records: NOAA National Centers for Environmental Information, Global Summary of the Day.</li>
-<li>Landsat imagery courtesy of the U.S. Geological Survey, via Microsoft Planetary Computer.</li>
-<li>Locality positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, available under the Open Database Licence.</li>
-</ul>
-<h3>What's in the package</h3>
-<ul>
-<li>Excel workbook: 26,000+ rows of daily data with live formulas, PivotTables, the vulnerability index, and trackers for indicators, Gantt, deliverables, budget, contracts and the challenge</li>
-<li>KoBoToolbox XLSForm with its codebook</li>
-<li>Data management plan (consent, anonymisation, validation, storage, retention)</li>
-<li>2-page findings report (Word) and a 5-slide summary (PowerPoint)</li>
-<li>Python pipeline that reproduces every number from raw downloads</li>
-<li>v2: real satellite exposure for 11 localities; survey and sensor pipelines tested end to end with clearly labelled simulated data</li>
-</ul>
 <h3>Limits</h3>
-<ul>
-<li>An ERA5-Land grid cell is about 9–11 km across; the cells used are centred about 6 km (Perungudi) and 8 km (Poompuhar) from the sites.</li>
-<li>Against weather stations the grid runs 1.7–3.2 °C cooler on daily maximum, and 3–6 °C cooler on the hottest days, so danger-day counts are conservative.</li>
-<li>The daytime trend is clear only in the Chennai airport record; near Poompuhar it is mixed. The night-time trend holds everywhere it can be tested.</li>
-<li>2026 runs to 30 Nov only and is left out of the trends.</li>
-<li>Vulnerability inputs and tracker figures are illustrative until replaced with real data.</li>
+<ul class="clean">
+<li>An ERA5-Land cell is about 9–11 km across; the cells used are centred about 6 km (Perungudi) and 8 km (Poompuhar) from the sites.</li>
+<li>Against weather stations the grid runs 1.7–3.2 °C cooler on daily maximum and 3–6 °C cooler on the hottest days.</li>
+<li>Daytime warming is clear only in the Chennai airport record; the night-time trend holds everywhere it can be tested.</li>
+<li>2026 runs to 30 November and is left out of trends.</li>
+<li>Survey, sensor, tracker and financial figures are simulated or sample data until replaced with real data, and are labelled where they appear.</li>
 </ul>
+<h3 style="margin-top:24px">In the package</h3>
+<ul class="clean">
+<li>Excel workbook: 26,000 daily rows with live formulas, PivotTables, station and robustness checks, the vulnerability index, trackers, statement of expenditure and utilisation certificate</li>
+<li>KoBoToolbox form, codebook, data management plan, field manual and consent pack</li>
+<li>Two-page findings report, five-slide summary, and a Python pipeline that rebuilds every number</li>
+</ul>
+<p><a href="https://github.com/lonesoull/heatwatch">Code and data on GitHub</a></p>
+</div>
 </div>
 </div></div>
 </section>
 </main>
 
-<footer class="band"><div class="wrap">HeatWatch prototype · data as of <span id="asof"></span> · Contains modified Copernicus Climate Change Service information · Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> · NASA POWER · NOAA NCEI GSOD · Landsat courtesy of USGS · © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · Full credits under Methods and data</div></footer>
+<footer class="band tight"><div class="wrap">
+<div><b>HeatWatch</b><p>An independent prototype of a heat-resilience monitoring system for Perungudi and Poompuhar, built by Prince Avinash. Not an MSSRF product. Data as of <span id="asof"></span>.</p><p><a href="https://github.com/lonesoull/heatwatch">github.com/lonesoull/heatwatch</a></p></div>
+<div><p>Contains modified Copernicus Climate Change Service information (ERA5-Land, ERA5); neither the European Commission nor ECMWF is responsible for any use of it. Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0). NASA Langley Research Center POWER Project. NOAA NCEI Global Summary of the Day.</p></div>
+<div><p>Landsat imagery courtesy of the U.S. Geological Survey, via Microsoft Planetary Computer. Locality positions © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL).</p></div>
+</div></footer>
 <div id="tip" role="status"></div>
 
 <script>
@@ -363,139 +477,153 @@ const P=D.sites.perungudi,Q=D.sites.poompuhar;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const r1=v=>(+v).toFixed(1),r0=v=>Math.round(+v);
+const fmtIN=v=>Number(v).toLocaleString('en-IN');
 const tip=$('#tip');
-const showTip=(e,t)=>{tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-200)+'px';tip.style.top=(e.clientY+12)+'px'};
-const hideTip=()=>tip.style.display='none';
-$('#asof').textContent=D.asof;
+const showTip=(e,t)=>{tip.textContent=t;tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-220)+'px';tip.style.top=(e.clientY+14)+'px'};
+const hideTip=()=>{tip.style.display='none'};
+$('#asof').textContent=new Date(D.asof+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const dt=s=>new Date(s+'T00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
 
-/* routing */
+/* ---------- routing */
 const views=['hazard','vulnerability','field','project','methods'];
-function route(){const h=location.hash.slice(1);const v=views.includes(h)?h:'hazard';
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'hazard';
  for(const id of views)$('#v-'+id).classList.toggle('on',id===v);
  document.querySelectorAll('nav a').forEach(a=>{if(a.getAttribute('href')==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  drawAll();}
-addEventListener('hashchange',route);
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
-/* stripes */
-const div=t=>{const s=[[-1.2,[33,102,172]],[-.4,[146,197,222]],[0,[247,247,247]],[.4,[244,165,130]],[1.2,[178,24,43]]];
- t=Math.max(-1.2,Math.min(1.2,t));for(let i=1;i<s.length;i++)if(t<=s[i][0]){const[a,ca]=s[i-1],[b,cb]=s[i];const f=(t-a)/(b-a);return`rgb(${ca.map((c,k)=>Math.round(c+(cb[k]-c)*f)).join()})`}return'rgb(178,24,43)'};
-function stripes(){$('#stripes').innerHTML=[['Perungudi',P],['Poompuhar',Q]].map(([n,s])=>{
- const y=s.annual.year,v=s.annual.tmin_mean_c,base=v.slice(0,30).reduce((a,b)=>a+b,0)/30,w=100/y.length;
- return`<div class="srow"><b>${n}</b><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-label="${n} warming stripes">${y.map((yr,i)=>`<rect x="${i*w}" y="0" width="${w+.05}" height="10" fill="${div(v[i]-base)}"><title>${yr}: ${(v[i]-base>=0?'+':'')}${(v[i]-base).toFixed(2)} °C vs 1991–2020</title></rect>`).join('')}</svg></div>`}).join('')}
+/* ---------- dumbbells */
+function dumb(title,key,dp,verdict){const a=P.decade[key],b=Q.decade[key],mx=Math.max(a[0],a[1],b[0],b[1])*1.12||1,pos=v=>v/mx*100;
+ const row=(n,cls,v,col)=>{const l=Math.min(pos(v[0]),pos(v[1])),w=Math.abs(pos(v[1])-pos(v[0]));
+  return`<div class="dr"><span class="${cls}" style="font-weight:600">${n}</span><span class="t"><i style="left:${l}%;width:${w}%;background:var(${col})"></i><b class="e" style="left:${pos(v[0])}%;border-color:var(${col})"></b><b style="left:${pos(v[1])}%;background:var(${col})"></b></span><span class="num">${(+v[0]).toFixed(dp)} → <strong class="${cls}">${(+v[1]).toFixed(dp)}</strong></span></div>`};
+ return`<div class="m"><h3>${title}</h3><div class="v">${verdict}</div>${row('Perungudi','p',a,'--red')}${row('Poompuhar','q',b,'--slate')}</div>`}
+function hero(){const ca=(D.stations||{})['43279099999'];
+ $('#herodeck').textContent=`Nights among the warmest 10% for their date have roughly doubled at both sites since the 1990s. The rise holds in three weather datasets${ca?' and in the Chennai airport and Karaikal station records':''}, which makes it the firmest finding here, and the one a home-cooling project most needs to answer.`;
+ $('#herodb').innerHTML=dumb('Warm nights a year','warm_nights_tn90',0,'Significant at both sites (Mann-Kendall p < 0.001)');
+ $('#dbgrid').innerHTML=[
+  dumb('Warm nights a year','warm_nights_tn90',0,'Above the 1991–2020 90th percentile for the date. Significant at both sites.'),
+  dumb('Nights that stay above 28 °C','hot_nights_28',0,`No significant trend, but 2026 already had ${P.y2026.hot_nights_28} and ${Q.y2026.hot_nights_28} by November.`),
+  dumb('Days with heat index ≥ 41 °C','hi_danger_days',0,'"Danger" level (105 °F). Frequent, no clear trend; the grid undercounts them.'),
+  dumb('Days with wet-bulb ≥ 28 °C','tw_caution_days',1,'High heat stress for outdoor work. Significant rise in Poompuhar only.')].join('')}
 
-/* KPIs */
-function kpis(){const k=[
- ['Warm nights a year','warm_nights_tn90','',0,'Above the 1991–2020 90th percentile for the date; 1991–2000 → 2016–2025 average; significant at both sites'],
- ['Nights not cooling below 28 °C','hot_nights_28','',0,`Average a year; 2026 so far: ${P.y2026.hot_nights_28} and ${Q.y2026.hot_nights_28}`],
- ['Days with heat index ≥ 41 °C','hi_danger_days','',0,'Danger level (105 °F); already frequent, and the grid undercounts them'],
- ['Days with wet-bulb ≥ 28 °C','tw_caution_days','',1,'High heat stress for heavy outdoor work; significant rise in Poompuhar only']];
- $('#kpis').innerHTML=k.map(([t,key,u,dp,sub])=>`<div class="kpi"><div class="t">${t}</div>
- <div class="n"><span class="p">${P.decade[key][1].toFixed(dp)}</span> <small>from ${P.decade[key][0].toFixed(dp)}</small></div>
- <div class="n"><span class="q">${Q.decade[key][1].toFixed(dp)}</span> <small>from ${Q.decade[key][0].toFixed(dp)}</small></div>
- <div class="t">${sub}. <span class="p">Perungudi</span> · <span class="q">Poompuhar</span></div></div>`).join('')}
-
-/* trend chart */
-const M=[['warm_nights_tn90','Warm nights above the 90th percentile','nights'],['tmin_mean_c','Average night-time minimum','°C'],['hot_nights_28','Nights not cooling below 28 °C','nights'],['hot_days_tx90','Hot days above the 90th percentile','days'],['tw_caution_days','Days with wet-bulb ≥ 28 °C','days'],['hi_danger_days','Days with heat index ≥ 41 °C','days'],['imd_heatwave_days','IMD heatwave days','days'],['tw_annual_max_c','Hottest wet-bulb of the year','°C'],['tmax_annual_max_c','Hottest day of the year','°C'],['tmax_mean_c','Average daily maximum','°C']];
-$('#metric').innerHTML=M.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('');
-$('#metric').addEventListener('change',drawTrend);
-function drawTrend(){const svg=$('#trend'),W=svg.clientWidth,H=300;if(!W)return;const key=$('#metric').value,m=M.find(x=>x[0]===key);
- const yr=P.annual.year,a=P.annual[key],b=Q.annual[key],all=a.concat(b);let lo=Math.min(...all),hi=Math.max(...all);
- if(m[2]!=='°C')lo=0;const pad=(hi-lo)*.08||1;lo=m[2]==='°C'?lo-pad:0;hi+=pad;
- const L=44,R=12,T=14,B=28,x=i=>L+i*(W-L-R)/(yr.length-1),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
- const ticks=[0,1,2,3,4].map(i=>lo+(hi-lo)*i/4);
- const line=(arr,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2.5" points="${arr.map((v,i)=>x(i)+','+y(v)).join(' ')}"/>`+arr.map((v,i)=>`<circle cx="${x(i)}" cy="${y(v)}" r="3" fill="${c}"><title>${yr[i]}: ${v}</title></circle>`).join('');
- const sen=(s,c)=>{const t=s.trends[key],slope=t.per_decade/10,r=s.annual[key].map((v,i)=>v-slope*i).sort((p,q)=>p-q),b0=r[Math.floor(r.length/2)];const x0=x(0),x1=x(yr.length-1);const y0=b0,y1=b0+slope*(yr.length-1);return`<line x1="${x0}" y1="${y(y0)}" x2="${x1}" y2="${y(y1)}" stroke="${c}" stroke-dasharray="5 4" stroke-width="1.5" opacity=".8"/>`};
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- svg.innerHTML=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${t.toFixed(m[2]==='°C'?1:0)}</text>`).join('')+
- (W<520?[1991,2008,2025]:[1991,2000,2010,2020,2025]).map(Y=>`<text x="${x(Y-1991)}" y="${H-8}" text-anchor="${Y===1991?'start':Y===2025?'end':'middle'}">${Y}</text>`).join('')+
- sen(P,css('--red'))+sen(Q,css('--sea'))+line(a,css('--red'))+line(b,css('--sea'))+
- `<text x="${L+8}" y="${T+12}" style="fill:${css('--red')};font-weight:600;font-size:14px">● Perungudi</text><text x="${L+108}" y="${T+12}" style="fill:${css('--sea')};font-weight:600;font-size:14px">● Poompuhar</text>`;
- const f=(s,n)=>{const t=s.trends[key];if(t.per_decade===0)return`${n}: no measurable trend (p = ${t.p_value})`;return`${n}: ${t.per_decade>=0?'+':''}${+t.per_decade.toFixed(m[2]==='°C'?2:1)} ${m[2]} per decade (${t.significant?'significant, p = '+t.p_value:'not significant, p = '+t.p_value})`};
- $('#trendnote').textContent=`Dashed lines: Sen's slope. ${f(P,'Perungudi')}. ${f(Q,'Poompuhar')}.`}
-
-/* heat calendar */
+/* ---------- calendar */
 let site='perungudi';
-const seq=[[247,244,234],[253,230,138],[251,146,60],[220,38,38],[127,29,29]];
+const seq=[[248,246,240],[253,224,160],[249,154,84],[221,52,40],[122,20,32]];
 const ranges={tmin:[20,29],tw:[18,31],tmax:[24,42],hi:[25,55]};
-const col=(v,[a,b])=>{let t=(v-a)/(b-a);t=Math.max(0,Math.min(.9999,t))*4;const i=Math.floor(t),f=t-i,c=seq[i],d=seq[i+1];return`rgb(${c.map((x,k)=>Math.round(x+(d[k]-x)*f)).join()})`};
+const names={tmin:'night-time minimum',tw:'daily maximum wet-bulb',tmax:'daily maximum temperature',hi:'daily maximum heat index'};
+const ccol=(v,[a,b])=>{let t=(v-a)/(b-a);t=Math.max(0,Math.min(.9999,t))*4;const i=Math.floor(t),f=t-i,c=seq[i],d=seq[i+1];return`rgb(${c.map((x,k)=>Math.round(x+(d[k]-x)*f)).join()})`};
 for(const s of['perungudi','poompuhar'])$('#c-'+s).addEventListener('click',()=>{site=s;$('#c-perungudi').setAttribute('aria-pressed',s==='perungudi');$('#c-poompuhar').setAttribute('aria-pressed',s==='poompuhar');drawCal()});
 $('#cmetric').addEventListener('change',drawCal);
 function drawCal(){const cv=$('#cal'),W=cv.clientWidth;if(!W)return;const k=$('#cmetric').value,c=D.sites[site].cal,rows=c[k],r=ranges[k];
- const rh=Math.max(6,Math.min(9,Math.round(W/120))),H=rows.length*rh,dpr=devicePixelRatio||1;cv.height=H*dpr;cv.width=W*dpr;cv.style.height=H+'px';
+ const rh=Math.max(6,Math.min(10,Math.round(W/80))),H=rows.length*rh,dpr=devicePixelRatio||1;cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+'px';
  const g=cv.getContext('2d');g.scale(dpr,dpr);const cw=W/365;
- rows.forEach((row,yi)=>row.forEach((v,di)=>{if(v==null)return;g.fillStyle=col(v,r);g.fillRect(di*cw,yi*rh,cw+.6,rh)}));
+ rows.forEach((row,yi)=>row.forEach((v,di)=>{if(v==null)return;g.fillStyle=ccol(v,r);g.fillRect(di*cw,yi*rh,cw+.5,rh+.3)}));
+ $('#calh').textContent=`Every ${k==='tmin'?'night':'day'} since 1991, ${site==='perungudi'?'Perungudi':'Poompuhar'}`;
+ const ys=c.years;$('#calyrs').style.height=H+'px';$('#calyrs').innerHTML=[0,Math.floor(ys.length/2),ys.length-1].map(i=>`<span style="top:${(i+.5)*rh}px">${ys[i]}</span>`).join('');
  cv.onmousemove=e=>{const b=cv.getBoundingClientRect(),di=Math.floor((e.clientX-b.left)/cw),yi=Math.floor((e.clientY-b.top)/rh),v=rows[yi]?.[di];if(v==null)return hideTip();
-  const d=new Date(c.years[yi],0,di+1);showTip(e,`${d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}: ${v} °C`)};
+  showTip(e,`${new Date(ys[yi],0,di+1).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})} · ${v} °C`)};
  cv.onmouseleave=hideTip;
- $('#clegend').innerHTML=`<span>${r[0]} °C</span><i style="background:linear-gradient(90deg,${seq.map(s=>`rgb(${s})`).join()})"></i><span>${r[1]} °C+</span>`}
+ $('#clegend').innerHTML=`<span>${r[0]} °C</span><i style="background:linear-gradient(90deg,${seq.map(s=>`rgb(${s})`).join()})"></i><span>${r[1]} °C and above</span><em>${names[k]}</em>`}
 
-/* text facts */
-function facts(){const r1=v=>(+v).toFixed(1);
- $('#hh1').textContent=`Nights are no longer cooling down: warm nights have doubled at both sites since the 1990s`;
- $('#twdq').textContent=`from ${r1(Q.decade.tw_caution_days[0])} to ${r1(Q.decade.tw_caution_days[1])} a year`;
+/* ---------- line chart with direct labels */
+function lineChart(svg,{x,series,unit,zero,ticksX,fmtY}){const W=svg.clientWidth,H=svg.clientHeight||320;if(!W)return;
+ const all=series.flatMap(s=>s.vals).filter(v=>v!=null);let lo=Math.min(...all),hi=Math.max(...all);if(zero)lo=0;
+ const raw=(hi-lo)/4||1,mag=10**Math.floor(Math.log10(raw)),step=[1,2,2.5,5,10].map(m=>m*mag).find(s=>s>=raw);lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;if(hi-lo<step*3)hi=lo+step*3;
+ const narrow=W<560,L=42,R=narrow?14:104,T=14,B=30,xs=i=>L+i*(W-L-R)/(x.length-1),ys=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ const ticks=[];for(let t=lo;t<=hi+step/2;t+=step)ticks.push(+t.toFixed(6));
+ let s=ticks.map(t=>`<line x1="${L}" x2="${W-R}" y1="${ys(t)}" y2="${ys(t)}" stroke="${css('--line')}"/><text x="${L-8}" y="${ys(t)+4}" text-anchor="end">${fmtY(t)}</text>`).join('');
+ s+=ticksX(narrow).map(([i,lab,anc])=>`<text x="${xs(i)}" y="${H-8}" text-anchor="${anc||'middle'}">${lab}</text>`).join('');
+ const ends=[];
+ for(const se of series){const pts=se.vals.map((v,i)=>v==null?null:[xs(i),ys(v)]).filter(Boolean);
+  if(se.trend)s+=`<line x1="${xs(0)}" y1="${ys(se.trend[0])}" x2="${xs(x.length-1)}" y2="${ys(se.trend[1])}" stroke="${se.color}" stroke-width="1.5" stroke-dasharray="5 4" opacity=".75"/>`;
+  s+=`<polyline fill="none" stroke="${se.color}" stroke-width="${se.w||2.2}" ${se.dash?'stroke-dasharray="6 4"':''} stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+  if(se.dots)s+=se.vals.map((v,i)=>v==null?'':`<circle cx="${xs(i)}" cy="${ys(v)}" r="2.6" fill="${se.color}"><title>${x[i]}: ${v}</title></circle>`).join('');
+  if(se.label)ends.push({y:ys(se.vals[se.vals.length-1]),c:se.color,t:se.label})}
+ if(!narrow){ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<16)ends[i].y=ends[i-1].y+16;
+  s+=ends.map(e=>`<text class="lab" x="${W-R+8}" y="${e.y+4}" style="fill:${e.c}">${e.t}</text>`).join('')}
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+
+/* ---------- trend chart */
+const M=[['warm_nights_tn90','Warm nights','nights','Warm nights, every year since 1991'],['tmin_mean_c','Night-time minimum','°C','Average night-time minimum, every year since 1991'],['hot_nights_28','Nights above 28 °C','nights','Nights that stay above 28 °C'],['hi_danger_days','Heat index ≥ 41 °C','days','Days at the heat-index danger level'],['tw_caution_days','Wet-bulb ≥ 28 °C','days','Days of high humid-heat stress'],['hot_days_tx90','Hot days','days','Hot days above the 90th percentile'],['tw_annual_max_c','Hottest wet-bulb','°C','Hottest wet-bulb of each year'],['tmax_annual_max_c','Hottest day','°C','Hottest day of each year'],['imd_heatwave_days','IMD heatwave days','days','IMD heatwave days']];
+let mkey='warm_nights_tn90';
+$('#metric').innerHTML=M.map(([k,l])=>`<button data-k="${k}" aria-pressed="${k===mkey}">${l}</button>`).join('');
+$('#metric').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mkey=b.dataset.k;$('#metric').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawTrend()});
+const senLine=(s,key)=>{const t=s.trends[key],sl=t.per_decade/10,v=s.annual[key],r=v.map((y,i)=>y-sl*i).sort((a,b)=>a-b),b0=r[Math.floor(r.length/2)];return[b0,b0+sl*(v.length-1)]};
+function drawTrend(){const m=M.find(x=>x[0]===mkey),deg=m[2]==='°C';$('#trendh').textContent=m[3];
+ lineChart($('#trend'),{x:P.annual.year,unit:m[2],zero:!deg,fmtY:t=>deg?(Number.isInteger(t)?t:t.toFixed(1)):Math.round(t),
+  ticksX:n=>n?[[0,'1991','start'],[17,'2008'],[34,'2025','end']]:[[0,'1991'],[9,'2000'],[19,'2010'],[29,'2020'],[34,'2025']],
+  series:[{vals:P.annual[mkey],color:css('--red'),label:'Perungudi',dots:true,trend:senLine(P,mkey)},{vals:Q.annual[mkey],color:css('--slate'),label:'Poompuhar',dots:true,trend:senLine(Q,mkey)}]});
+ const f=(s,n)=>{const t=s.trends[mkey];if(t.per_decade===0)return`${n}: no measurable trend (p = ${t.p_value})`;return`${n}: ${t.per_decade>0?'+':''}${+t.per_decade.toFixed(deg?2:1)} ${m[2]} a decade, ${t.significant?'significant':'not significant'} (p = ${t.p_value})`};
+ $('#trendnote').textContent=`Dashed lines show the Sen's slope trend. ${f(P,'Perungudi')}. ${f(Q,'Poompuhar')}.`}
+
+/* ---------- stripes */
+const div=t=>{const s=[[-1,[40,104,160]],[-.35,[150,190,214]],[0,[244,244,242]],[.35,[240,158,124]],[1,[180,26,36]]];t=Math.max(-1,Math.min(1,t));for(let i=1;i<s.length;i++)if(t<=s[i][0]){const[a,ca]=s[i-1],[b,cb]=s[i],f=(t-a)/(b-a);return`rgb(${ca.map((c,k)=>Math.round(c+(cb[k]-c)*f)).join()})`}return'rgb(180,26,36)'};
+function stripes(){$('#stripes').innerHTML=[['Perungudi',P],['Poompuhar',Q]].map(([n,s])=>{const y=s.annual.year,v=s.annual.tmin_mean_c,base=v.slice(0,30).reduce((a,b)=>a+b,0)/30,w=100/y.length;
+ return`<div class="srow"><span>${n}</span><svg viewBox="0 0 100 10" preserveAspectRatio="none" aria-label="${n} night-time stripes">${y.map((yr,i)=>`<rect x="${i*w}" y="0" width="${w+.06}" height="10" fill="${div((v[i]-base)/0.6)}"><title>${yr}: ${(v[i]-base>=0?'+':'')}${(v[i]-base).toFixed(2)} °C vs 1991–2020</title></rect>`).join('')}</svg></div>`}).join('')}
+
+/* ---------- hazard text + evidence */
+function facts(){$('#twdq').textContent=`from ${r1(Q.decade.tw_caution_days[0])} to ${r1(Q.decade.tw_caution_days[1])} a year`;
  $('#twdp').textContent=`${r1(P.decade.tw_caution_days[0])} to ${r1(P.decade.tw_caution_days[1])} a year`;
- const d=s=>new Date(s).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
- $('#twrec').textContent=`Perungudi ${P.records.highest_wet_bulb[1]} °C on ${d(P.records.highest_wet_bulb[0])}, Poompuhar ${Q.records.highest_wet_bulb[1]} °C on ${d(Q.records.highest_wet_bulb[0])}`;
+ $('#twrec').textContent=`${P.records.highest_wet_bulb[1].toFixed(1)} °C in Perungudi (${dt(P.records.highest_wet_bulb[0])}) and ${Q.records.highest_wet_bulb[1].toFixed(1)} °C in Poompuhar (${dt(Q.records.highest_wet_bulb[0])})`;
  const ST=D.stations||{},ca=ST['43279099999'],kk=ST['43346099999'];
- $('#nights').textContent=`${ca?`The Chennai airport weather station, 8 km from Perungudi, shows daytime heat rising: hot days went from ${ca.station_trends.hot.early.toFixed(0)} to ${ca.station_trends.hot.late.toFixed(0)} a year and the average maximum rose ${ca.station_trends.tmax.per_decade} °C a decade (significant). The grid datasets miss this, and the Karaikal station near Poompuhar does not show it${kk&&kk.station_trends.hot.p<0.05&&kk.station_trends.hot.per_decade<0?' (hot days there fell)':''}, so the daytime trend is clear only near Chennai. `:''}The level is already dangerous: the heat index reaches 41 °C or more on about ${Math.round(P.decade.hi_danger_days[1])} days a year in Perungudi and ${Math.round(Q.decade.hi_danger_days[1])} in Poompuhar. IMD heatwave criteria are almost never met in grid data, because a 9 km grid smooths out station peaks, so official heatwave counts miss most of the humid heat these communities live with. Indoor sensors will show whether homes hold the heat after dark, when the trend is clearest.`;
- const R=D.rob||{},nm={perungudi:'Perungudi',poompuhar:'Poompuhar'},cell=v=>`${r1(v.d1990s)} → ${r1(v.d2016_25)}${v.p<0.05?' ✔':''}`;
- const scell=(v,lab)=>`${r1(v.early)} → ${r1(v.late)}${v.p<0.05?' ✔':''}${lab}`;
- $('#rob tbody').innerHTML=Object.entries(R).flatMap(([k,ds])=>Object.entries(ds).map(([n,v])=>`<tr><td>${nm[k]}</td><td>${esc(n)}</td><td>${cell(v.warm)}</td><td>${cell(v.hot)}</td></tr>`)).join('')+Object.values(ST).filter(s=>s.station_trends.trend_ok).map(s=>{const t=s.station_trends,lab=t.first_year>1995?` (from ${t.early_label})`:'';return`<tr><td>${nm[s.site]}</td><td>Station: ${esc(s.name)}</td><td>${scell(t.warm,lab)}</td><td>${scell(t.hot,lab)}</td></tr>`}).join('');
- $('#stn tbody').innerHTML=Object.values(ST).map(s=>{const c=s.comparison;return`<tr><td>${esc(s.name)}</td><td>${s.km_to_site} km</td><td>${c.tmax_bias_grid_minus_stn.toFixed(1)} °C</td><td>${c.hottest_1pct_stn_mean} vs ${c.hottest_1pct_grid_mean} °C</td><td>${c.stn_days_ge_37.toLocaleString('en-IN')} vs ${c.grid_days_ge_37.toLocaleString('en-IN')}</td></tr>`}).join('');
- const f=P.flags,checks=[['Hours checked',(f.hours_total*2).toLocaleString('en-IN')],['Missing values','0'],['Impossible values','0'],['Days compared with NASA POWER',(P.xcheck.days_compared*2).toLocaleString('en-IN')],['Agreement (r), Tmax',`${P.xcheck.tmax_corr.toFixed(2)} / ${Q.xcheck.tmax_corr.toFixed(2)}`],['Mean bias vs NASA',`${P.xcheck.tmax_mean_bias_era5_minus_power_c.toFixed(2)} / ${Q.xcheck.tmax_mean_bias_era5_minus_power_c.toFixed(2)} °C`]];
- $('#checks').innerHTML=checks.map(([a,b])=>`<div><b>${esc(b)}</b>${esc(a)}</div>`).join('')}
+ $('#nights').textContent=`${ca?`The Chennai airport weather station, 8 km from Perungudi, shows daytime heat rising: hot days went from ${r0(ca.station_trends.hot.early)} to ${r0(ca.station_trends.hot.late)} a year and the average maximum rose ${ca.station_trends.tmax.per_decade} °C a decade, both significant. The gridded datasets miss this, and the Karaikal station near Poompuhar shows hot days falling, so the daytime rise is clear only near Chennai. `:''}The level is already dangerous: the heat index reaches 41 °C or more on about ${r0(P.decade.hi_danger_days[1])} days a year in Perungudi and ${r0(Q.decade.hi_danger_days[1])} in Poompuhar. IMD's coastal heatwave criteria are almost never met in grid data, so official heatwave counts miss most of the humid heat these communities live with.`;
+ const f=P.flags,cmp=Object.values(ST).map(s=>s.comparison);
+ $('#checks').innerHTML=[[`${fmtIN(f.hours_total*2)}`,'hourly records checked, none missing or physically impossible'],[`${P.xcheck.tmax_corr.toFixed(2)} / ${Q.xcheck.tmax_corr.toFixed(2)}`,'agreement (r) with NASA POWER on daily maximum'],[`${Object.keys(ST).length}`,'weather-station records compared with the grid'],[`${Math.min(...cmp.map(c=>-c.tmax_bias_grid_minus_stn)).toFixed(1)}–${Math.max(...cmp.map(c=>-c.tmax_bias_grid_minus_stn)).toFixed(1)} °C`,'how much cooler the grid runs than stations on daily maximum']].map(([n,l])=>`<div class="stat"><div class="n">${n}</div><div class="l">${l}</div></div>`).join('');
+ const R=D.rob||{},nm={perungudi:'Perungudi',poompuhar:'Poompuhar'},cell=v=>`${r0(v.d1990s)} → ${r0(v.d2016_25)}${v.p<0.05?' <span class="tick">✓</span>':''}`;
+ const scell=v=>`${r0(v.early)} → ${r0(v.late)}${v.p<0.05?' <span class="tick">✓</span>':''}`;
+ $('#rob tbody').innerHTML=Object.entries(R).flatMap(([k,ds])=>Object.entries(ds).map(([n,v])=>`<tr><td>${nm[k]}</td><td>${esc(n)}</td><td class="num">${cell(v.warm)}</td><td class="num">${cell(v.hot)}</td></tr>`)).join('')+
+  Object.values(ST).filter(s=>s.station_trends.trend_ok).map(s=>{const t=s.station_trends;return`<tr><td>${nm[s.site]}</td><td>${esc(s.name.replace(' (Meenambakkam)',''))} station${t.first_year>1995?`<div class="sub">from ${t.first_year}</div>`:''}</td><td class="num">${scell(t.warm)}</td><td class="num">${scell(t.hot)}</td></tr>`}).join('');
+ $('#stn tbody').innerHTML=Object.values(ST).map(s=>{const c=s.comparison;return`<tr><td>${esc(s.name.replace(' (Meenambakkam)',''))}<div class="sub">${s.km_to_site} km from the site</div></td><td class="num">${c.tmax_bias_grid_minus_stn.toFixed(1)} °C</td><td class="num">${c.hottest_1pct_stn_mean} vs ${c.hottest_1pct_grid_mean} °C</td><td class="num">${fmtIN(c.stn_days_ge_37)} vs ${fmtIN(c.grid_days_ge_37)}</td></tr>`}).join('')}
 
-/* HVI */
-function hvi(){const top=s=>D.hvi.filter(r=>r[0]===s).sort((a,b)=>b[6]-a[6])[0][1];$('#hvih').textContent=`${top('Perungudi')} and ${top('Poompuhar')} rank most vulnerable at their sites`;
- for(const[s,id,c]of[['Perungudi','#hvi-p','--red'],['Poompuhar','#hvi-q','--sea']]){
- const rows=D.hvi.filter(r=>r[0]===s).sort((a,b)=>b[6]-a[6]);
- $(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[1])}${r[8]==='High'?' <b class="p" style="font-size:13px">High</b>':''}</span><span class="tr"><i style="width:${r[6]}%;background:var(${c})"></i></span><span class="num">${esc(r[6])}</span></div>`).join('')}}
-
-/* satellite */
+/* ---------- satellite + HVI */
 function lst(){const L=D.lst;if(!L)return;const p=L.perungudi,q=L.poompuhar,b=s=>s.by_land_cover['Built-up and bare'].median_lst_c,w=s=>s.by_land_cover['Water and wetland'].median_lst_c,v=s=>s.by_land_cover['Vegetation'].median_lst_c;
- $('#lsth').textContent=`Built-up land runs ${(b(p)-w(p)).toFixed(1)} °C hotter than the marsh and sea in Perungudi`;
- $('#lstlede').textContent=`In ${p.scenes} cloud-free pre-monsoon scenes, built-up and bare ground in Perungudi has a median surface temperature of ${b(p)} °C, compared with ${w(p)} °C for water and wetland. In the dry season, vegetated ground is only about ${(b(p)-v(p)).toFixed(0)} °C cooler than built-up ground (${v(p)} °C). Built-up and bare ground covers ${p.by_land_cover['Built-up and bare'].share_pct}% of the Perungudi frame but only ${q.by_land_cover['Built-up and bare'].share_pct}% of Poompuhar's, where heat comes from open, dry farmland (${v(q)} °C) more than from concrete.`;
- $('#lstmaps').innerHTML=[['Perungudi',p,'The cool band in the middle is the Pallikaranai marsh. The hottest patch inside it matches the location of the Perungudi dump yard.'],['Poompuhar',q,'The Kaveri mouth and the coast show up cool. The hot inland patches are open land with sparse green cover.']].map(([n,s,c])=>`<figure style="margin:0"><img src="${s.img}" alt="${n} land surface temperature map" style="width:100%;display:block"><figcaption class="note"><b>${n}:</b> ${c} 90% of pixels are below ${s.p90} °C; the hottest reaches ${s.max} °C.</figcaption></figure>`).join('')}
+ $('#lsth').textContent=`Built-up ground runs ${(b(p)-w(p)).toFixed(1)} °C hotter than the marsh and sea in Perungudi`;
+ $('#lstlede').textContent=`Across ${p.scenes} cloud-free pre-monsoon satellite scenes, built-up and bare ground in Perungudi has a median surface temperature of ${b(p)} °C, against ${w(p)} °C for water and wetland. Dry-season vegetation is only about ${(b(p)-v(p)).toFixed(0)} °C cooler than built-up ground. In Poompuhar built-up land covers just ${q.by_land_cover['Built-up and bare'].share_pct}% of the area; open land with sparse green cover carries the heat.`;
+ $('#lstmaps').innerHTML=[['Perungudi',p,'The cool band through the middle is the Pallikaranai marsh; the hottest patch inside it matches the location of the Perungudi dump yard.'],['Poompuhar',q,'The Kaveri mouth and the coast show cool; the hot inland patches are open land with sparse green cover.']].map(([n,s,c])=>`<figure class="fig"><img src="${s.img}" alt="${n} land surface temperature map" loading="lazy"><figcaption><b style="color:var(--ink)">${n}.</b> ${c} 90% of pixels are below ${s.p90} °C; the hottest reaches ${s.max} °C.</figcaption></figure>`).join('')}
+function hvi(){const top=s=>D.hvi.filter(r=>r[0]===s).sort((a,b)=>b[6]-a[6])[0][1];$('#hvih').textContent=`${top('Perungudi')} and ${top('Poompuhar')} rank most vulnerable at their sites`;
+ for(const[s,id,c]of[['Perungudi','#hvi-p','--red'],['Poompuhar','#hvi-q','--slate']]){const rows=D.hvi.filter(r=>r[0]===s).sort((a,b)=>b[6]-a[6]);
+  $(id).innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r[1])}${r[8]==='High'?'<span class="pill hi">High</span>':''}</span><span class="tr"><i style="width:${r[6]}%;background:var(${c})"></i></span><span class="num">${esc(r[6])}</span></div>`).join('')}}
 
-/* v2: survey and sensors */
+/* ---------- survey + sensors */
 function survey(){const S=D.survey;if(!S)return;const p=S.sites.perungudi,q=S.sites.poompuhar,r=S.night_heat_by_roof;
- $('#svh').textContent=`In the simulated survey, ${r.asbestos_or_metal}% of homes under asbestos or metal roofs rate their nights hot, against ${r.other_roofs}% under other roofs`;
- const k=[['Households with someone aged 60+','pct_over60','%'],['Rate their nights hot (4–5)','pct_night_4_5','%'],['Report a heat symptom','pct_symptoms','%'],['Median extra cooling spend, ₹ a month','spend_median',''],['Work days lost to heat, average','days_lost',''],['Received a heat warning','pct_alert','%']];
- $('#svk').innerHTML=k.map(([t,key,u])=>`<div class="kpi"><div class="t">${t}</div><div class="n"><span class="p">${esc(p[key])}${u}</span> <small>Perungudi</small></div><div class="n"><span class="q">${esc(q[key])}${u}</span> <small>Poompuhar</small></div></div>`).join('');
- $('#svroof').innerHTML=[['Asbestos or metal roof',r.asbestos_or_metal,'--red'],['Other roofs',r.other_roofs,'--sea']].map(([n,v,c])=>`<div class="bar"><span>${n}</span><span class="tr"><i style="width:${v}%;background:var(${c})"></i></span><span class="num">${v}%</span></div>`).join('');
- $('#svroofn').textContent=`${r.n_hot} and ${r.n_other} households. Too few to test statistically; the real survey needs at least 30 per group.`;
+ $('#svh').textContent=`${r.asbestos_or_metal}% of homes under asbestos or metal roofs rate their nights hot, against ${r.other_roofs}% under other roofs`;
+ const k=[['pct_night_4_5','%','rate their nights hot (4–5 of 5)'],['pct_symptoms','%','report a heat symptom last summer'],['pct_over60','%','have someone aged 60 or over'],['spend_median','','₹ median extra cooling spend a month'],['days_lost','','work days lost to heat, average'],['pct_alert','%','received a heat warning']];
+ $('#svk').innerHTML=k.map(([key,u,l])=>`<div class="stat"><div class="pair"><div class="n p">${esc(p[key])}${u}<small>Perungudi</small></div><div class="n q">${esc(q[key])}${u}<small>Poompuhar</small></div></div><div class="l">${l}</div></div>`).join('');
+ $('#svroof').innerHTML=[['Asbestos or metal roof',r.asbestos_or_metal,'--red'],['Other roofs',r.other_roofs,'--slate']].map(([n,v,c])=>`<div class="bar"><span>${n}</span><span class="tr"><i style="width:${v}%;background:var(${c})"></i></span><span class="num">${v}%</span></div>`).join('');
+ $('#svroofn').textContent=`${r.n_hot} and ${r.n_other} households: too few to test; the real survey needs at least 30 per group.`;
  const sc=Object.entries(S.symptom_counts).sort((a,b)=>b[1]-a[1]),mx=Math.max(...sc.map(x=>x[1]),1);
- $('#svsym').innerHTML=sc.map(([n,v])=>`<div class="bar"><span>${esc(n)}</span><span class="tr"><i style="width:${v/mx*100}%;background:var(--red)"></i></span><span class="num">${v}</span></div>`).join('');
- $('#svqc').textContent=`Cleaning: ${S.raw_rows} submissions received, ${S.dropped} removed (${Object.entries(S.qc_rules_triggered).map(([a,b])=>a+': '+b).join('; ')}), ${S.n} analysed.`}
+ $('#svsym').innerHTML=sc.map(([n,v])=>`<div class="bar"><span style="text-transform:capitalize">${esc(n)}</span><span class="tr"><i style="width:${v/mx*100}%;background:var(--ink)"></i></span><span class="num">${v}</span></div>`).join('');
+ $('#svqc').textContent=`Cleaning: ${S.raw_rows} submissions received, ${S.dropped} removed (${Object.entries(S.qc_rules_triggered).map(([a,b])=>a.toLowerCase()+': '+b).join('; ')}), ${S.n} analysed.`}
 let spair='perungudi';
 for(const s of['perungudi','poompuhar'])$('#sp-'+s).addEventListener('click',()=>{spair=s;$('#sp-perungudi').setAttribute('aria-pressed',s==='perungudi');$('#sp-poompuhar').setAttribute('aria-pressed',s==='poompuhar');drawSensor()});
-function drawSensor(){const N=D.sensor;if(!N)return;const svg=$('#sensor'),W=svg.clientWidth,H=300;if(!W)return;const pr=N.profile,[c,t]=spair==='perungudi'?['S01','S02']:['S03','S04'],o=pr['out_'+spair];
- const all=pr[c].concat(pr[t],o),lo=Math.floor(Math.min(...all))-1,hi=Math.ceil(Math.max(...all))+1,L=40,R=12,T=10,B=28,x=h=>L+h*(W-L-R)/23,y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
- const ln=(a,col,dash)=>`<polyline fill="none" stroke="${col}" stroke-width="2.5" ${dash?'stroke-dasharray="6 4"':''} points="${a.map((v,h)=>x(h)+','+y(v)).join(' ')}"/>`;
- svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
- svg.innerHTML=[lo,(lo+hi)/2,hi].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${css('--line')}"/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v.toFixed(0)}°</text>`).join('')+(W<520?[0,12,23]:[0,6,12,18,23]).map(h=>`<text x="${x(h)}" y="${H-8}" text-anchor="${h===0?'start':h===23?'end':'middle'}">${String(h).padStart(2,'0')}:00</text>`).join('')+ln(o,css('--mute'),true)+ln(pr[c],css('--red'))+ln(pr[t],css('--sea'))}
+function drawSensor(){const N=D.sensor;if(!N)return;const pr=N.profile,[c,t]=spair==='perungudi'?['S01','S02']:['S03','S04'];
+ lineChart($('#sensor'),{x:pr.hour,unit:'°C',zero:false,fmtY:v=>v.toFixed(0)+'°',ticksX:n=>n?[[0,'00:00','start'],[12,'12:00'],[23,'23:00','end']]:[[0,'00:00','start'],[6,'06:00'],[12,'12:00'],[18,'18:00'],[23,'23:00','end']],
+  series:[{vals:pr['out_'+spair],color:css('--faint'),dash:true,label:'Outdoor',w:2},{vals:pr[c],color:css('--red'),label:'Plain roof',w:2.6},{vals:pr[t],color:css('--slate'),label:'Coated roof',w:2.6}]})}
 function sensor(){const N=D.sensor;if(!N)return;const a=N.pairs.perungudi,b=N.pairs.poompuhar,nr=((a.night_reduction+b.night_reduction)/2).toFixed(1);
- $('#snh').textContent=`In the simulation, a reflective roof cuts the afternoon peak by ${N.indicator_1_2} °C but nights by only ${nr} °C`;
- const k=[['Peak reduction (Indicator 1.2)',`${a.peak_reduction} °C`,`${b.peak_reduction} °C`,'Average daily indoor peak, plain minus coated'],['Night reduction',`${a.night_reduction} °C`,`${b.night_reduction} °C`,'22:00–06:00 average'],['Hours a day at or above 32 °C indoors',`${a.control_hours_32} → ${a.coated_hours_32}`,`${b.control_hours_32} → ${b.coated_hours_32}`,'Plain → coated roof'],['Indoor nights vs outdoor',`+${(a.control_night_mean-a.outdoor_night_mean).toFixed(1)} °C`,`+${(b.control_night_mean-b.outdoor_night_mean).toFixed(1)} °C`,'Homes hold the day\'s heat after dark']];
- $('#snk').innerHTML=k.map(([t,v1,v2,s])=>`<div class="kpi"><div class="t">${t}</div><div class="n"><span class="p">${v1}</span> <small>Perungudi</small></div><div class="n"><span class="q">${v2}</span> <small>Poompuhar</small></div><div class="t">${s}</div></div>`).join('');
- $('#snqc').textContent=`Cleaning: ${N.qc.readings.toLocaleString('en-IN')} readings, ${N.qc.flagged.length} flagged (an 85 °C electrical spike, an RH reading of 104%) and ${N.qc.gaps_over_30_min.length} Wi-Fi gap of ${N.qc.gaps_over_30_min.map(g=>g.minutes).join(', ')} minutes, logged as missing.`}
+ $('#snh').textContent=`A reflective roof cuts the afternoon peak by ${N.indicator_1_2} °C, but nights by only ${nr} °C`;
+ const k=[[`${a.peak_reduction}`,`${b.peak_reduction}`,'°C cut in the indoor afternoon peak (Indicator 1.2)'],[`${a.night_reduction}`,`${b.night_reduction}`,'°C cut at night, 22:00–06:00'],[`${a.control_hours_32} → ${a.coated_hours_32}`,`${b.control_hours_32} → ${b.coated_hours_32}`,'hours a day at or above 32 °C indoors, plain → coated'],[`+${(a.control_night_mean-a.outdoor_night_mean).toFixed(1)}`,`+${(b.control_night_mean-b.outdoor_night_mean).toFixed(1)}`,'°C warmer indoors than outdoors at night']];
+ $('#snk').innerHTML=k.map(([v1,v2,l])=>`<div class="stat"><div class="pair"><div class="n p">${v1}<small>Perungudi</small></div><div class="n q">${v2}<small>Poompuhar</small></div></div><div class="l">${l}</div></div>`).join('');
+ $('#snqc').textContent=`Cleaning: ${fmtIN(N.qc.readings)} readings; ${N.qc.flagged.length} flagged (an 85 °C electrical spike and a 104% humidity reading) and ${N.qc.gaps_over_30_min.length} Wi-Fi gap of ${N.qc.gaps_over_30_min.map(g=>g.minutes).join(', ')} minutes logged as missing.`}
 
-/* project */
+/* ---------- project */
 const pct=v=>Math.round(v*100)+'%';
-function project(){const te=D.time_elapsed;$('#pelapsed').textContent=`${pct(te)} of the demo project period (Jul 2026 – Mar 2028) has passed. Status compares progress with that share.`;
+function project(){const te=D.time_elapsed;$('#elbar').style.width=pct(te);
+ $('#pelapsed').textContent=`${pct(te)} of the project period (July 2026 – March 2028) has passed.`;
  const n={Green:0,Amber:0,Red:0};D.indicators.forEach(r=>n[r[11]]=(n[r[11]]||0)+1);
- $('#ph1').textContent=`${n.Green} of ${D.indicators.length} indicators on track, ${n.Red} need action`;
- $('#ind tbody').innerHTML=D.indicators.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}<div class="note">${esc(r[12]||'')}</div></td><td class="num">${esc(r[4])}</td><td class="num">${esc(r[5])}</td><td class="num">${esc(r[6])}</td><td class="num">${pct(r[9])}</td><td><span class="rag ${esc(r[11])}">${esc(r[11])}</span></td></tr>`).join('');
- const t0=new Date(2026,6,1),t1=new Date(2028,3,1),span=t1-t0,pos=s=>{const[a,b,c]=s.split('-').map(Number);return Math.max(0,Math.min(100,(new Date(a,b-1,c)-t0)/span*100))};
- const now=new Date(),nowp=Math.max(0,Math.min(100,(now-t0)/span*100));
- $('#gantt').innerHTML=`<div class="gr"><span></span><div style="position:relative;height:18px;font-size:13px;color:var(--mute)">${[['2026-07-01','Jul 26'],['2027-01-01','Jan 27'],['2027-07-01','Jul 27'],['2028-01-01','Jan 28']].map(([d,l])=>`<span style="position:absolute;left:${pos(d)}%">${l}</span>`).join('')}</div></div>`+D.activities.map(a=>{const l=pos(a[4]),w=pos(a[5])-l;return`<div class="gr"><span>${esc(a[2])} <span class="rag ${a[7]==='Overdue'||a[7]==='Behind'?'Red':a[7]==='Done'?'Green':''}" style="font-size:12px">${esc(a[7])}</span></span><div class="gt"><i style="left:${l}%;width:${w}%"></i><b style="left:${l}%;width:${w*a[6]}%"></b><span class="now" style="left:${nowp}%"></span></div></div>`}).join('');
- $('#budget').innerHTML=D.budget.map(b=>{const u=b[5],c=b[7]==='Overspending'?'--r':b[7]==='Underspending'?'--a':'--g';return`<div class="bar"><span>${esc(b[0])}</span><span class="tr"><i style="width:${Math.min(100,u*100)}%;background:var(${c})"></i><em style="left:${te*100}%"></em></span><span class="num">${pct(u)}</span></div>`}).join('')+`<p class="note">Green: on track. Amber: underspending by more than 15 points. Red: overspending.</p>`;
- $('#chal').innerHTML=D.challenge.slice().sort((a,b)=>a[10]-b[10]).map(c=>`<div class="bar"><span>${esc(c[1])}${c[11]==='YES'?' <b class="q" style="font-size:13px">Shortlist</b>':''}</span><span class="tr"><i style="width:${c[9]}%;background:var(${c[11]==='YES'?'--sea':'--line'});${c[11]==='YES'?'':'opacity:1;filter:brightness(.8)'}"></i></span><span class="num">${esc(c[9])}</span></div>`).join('');
- $('#con tbody').innerHTML=D.contracts.map(c=>`<tr><td>${esc(c[0])}<div class="note">${esc(c[1])}</div></td><td>${esc(c[2])}</td><td class="num">${Number(c[4]).toLocaleString('en-IN')}</td><td class="num">${pct(c[8])}</td><td><span class="rag ${c[10]==='OK'?'Green':c[10]==='Expired'?'Red':'Amber'}">${esc(c[10])}</span></td></tr>`).join('');
- $('#del tbody').innerHTML=D.deliverables.map(d=>`<tr><td>${esc(d[0])}</td><td>${esc(d[1])}</td><td>${esc(d[4])}</td><td><span class="rag ${/late|OVERDUE/.test(d[7])?'Red':/on time/.test(d[7])?'Green':/soon/.test(d[7])?'Amber':''}">${esc(d[7])}</span></td></tr>`).join('')}
+ $('#ph1').textContent=`${n.Green} of ${D.indicators.length} indicators on track; ${n.Red} need action`;
+ $('#ind tbody').innerHTML=D.indicators.map(r=>`<tr><td><b>${esc(r[0])}</b> ${esc(r[1])}${r[12]?`<div class="sub">${esc(r[12])}</div>`:''}</td><td class="num">${esc(r[4])}</td><td class="num">${esc(r[5])}</td><td class="num">${esc(typeof r[6]==='number'?+r[6].toFixed(1):r[6])}</td><td><span style="font-variant-numeric:tabular-nums">${pct(r[9])}</span><div class="prog"><i style="width:${Math.min(100,r[9]*100)}%"></i><em style="left:${r[10]*100}%"></em></div></td><td><span class="st ${esc(r[11])}">${esc(r[11])}</span></td></tr>`).join('');
+ const t0=new Date(2026,6,1),t1=new Date(2028,3,1),span=t1-t0,pos=s=>{const[a,b,c]=s.split('-').map(Number);return Math.max(0,Math.min(100,(new Date(a,b-1,c)-t0)/span*100))},nowp=Math.max(0,Math.min(100,(new Date()-t0)/span*100));
+ const stc=s=>s==='Done'?'Green':s==='Overdue'||s==='Behind'?'Red':s==='On track'?'Green':'Grey';
+ $('#gantt').innerHTML=`<div class="gr"><span></span><div class="gaxis">${[['2026-07-01','Jul 2026'],['2027-01-01','Jan 2027'],['2027-07-01','Jul 2027'],['2028-01-01','Jan 2028']].map(([d,l])=>`<span style="position:absolute;left:${pos(d)}%">${l}</span>`).join('')}</div></div>`+
+  D.activities.map(a=>{const l=pos(a[4]),w=pos(a[5])-l;return`<div class="gr"><span>${esc(a[2])} <span class="st ${stc(a[7])}" style="font-size:12.5px;margin-left:4px">${esc(a[7])}</span></span><div class="gt"><i style="left:${l}%;width:${w}%"></i><b style="left:${l}%;width:${w*a[6]}%"></b><span class="now" style="left:${nowp}%"></span></div></div>`}).join('');
+ $('#budget').innerHTML=D.budget.map(b=>{const u=b[5],c=b[7]==='Overspending'?'--r':b[7]==='Underspending'?'--a':'--g';return`<div class="bar"><span>${esc(b[0])}</span><span class="tr"><i style="width:${Math.min(100,u*100)}%;background:var(${c})"></i><em style="left:${te*100}%"></em></span><span class="num">${pct(u)}</span></div>`}).join('')+`<div class="legend" style="margin-top:12px"><span class="k"><i class="dot" style="background:var(--g)"></i>On track</span><span class="k"><i class="dot" style="background:var(--a)"></i>Underspending</span><span class="k"><i class="dot" style="background:var(--r)"></i>Overspending</span></div>`;
+ $('#chal').innerHTML=D.challenge.slice().sort((a,b)=>a[10]-b[10]).map(c=>`<div class="bar"><span>${esc(c[1])}${c[11]==='YES'?'<span class="pill ok">Shortlist</span>':''}</span><span class="tr"><i style="width:${c[9]}%;background:var(${c[11]==='YES'?'--slate':'--faint'})"></i></span><span class="num">${esc(c[9])}</span></div>`).join('');
+ $('#con tbody').innerHTML=D.contracts.map(c=>`<tr><td><b>${esc(c[0])}</b> ${esc(c[2])}<div class="sub">${esc(c[1])}</div></td><td class="num">${fmtIN(c[4])}</td><td class="num">${pct(c[8])}</td><td><span class="st ${c[10]==='OK'?'Green':c[10]==='Expired'?'Red':'Amber'}">${esc(c[10])}</span></td></tr>`).join('');
+ $('#del tbody').innerHTML=D.deliverables.map(d=>`<tr><td><b>${esc(d[0])}</b> ${esc(d[1])}</td><td style="white-space:nowrap">${dt(d[4])}</td><td><span class="st ${/late|OVERDUE/.test(d[7])?'Red':/on time/.test(d[7])?'Green':/soon/.test(d[7])?'Amber':'Grey'}">${esc(d[7].replace('OVERDUE','Overdue'))}</span></td></tr>`).join('')}
 
-function drawAll(){drawTrend();drawCal();drawSensor()}
-stripes();kpis();facts();hvi();lst();survey();sensor();project();
+function drawAll(){drawCal();drawTrend();drawSensor()}
+hero();stripes();facts();lst();hvi();survey();sensor();project();
 const ro=new ResizeObserver(()=>drawAll());ro.observe(document.body);
 route();
 }
