@@ -4,7 +4,7 @@ A working prototype of a monitoring system for a community cooling project in tw
 
 > Independent prototype built by Prince Avinash. Not an MSSRF product, and not affiliated with any organisation named in the data.
 
-**Dashboard:** open `dashboard/index.html` in a browser, or see the live link: [dashboard link]
+**Live dashboard:** https://lonesoull.github.io/heatwatch/dashboard/ (or open `dashboard/index.html` locally)
 
 ## Findings (real data)
 

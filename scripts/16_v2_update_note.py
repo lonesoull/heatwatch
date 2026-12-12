@@ -111,7 +111,7 @@ for row in t.rows:
 
 h("Next")
 p("Pilot the KoBo form with 5 households per site; deploy 3 real loggers after a 24-hour side-by-side calibration; "
-  "digitise locality boundaries to replace the 1 km circles. Dashboard: [shareable link]")
+  "digitise locality boundaries to replace the 1 km circles. Dashboard: https://lonesoull.github.io/heatwatch/dashboard/ · code: github.com/lonesoull/heatwatch")
 cr = p("Credits: contains modified Copernicus Climate Change Service information; weather data by Open-Meteo.com; NOAA NCEI GSOD; "
        "Landsat courtesy of USGS; locality positions © OpenStreetMap contributors.", italic=True, size=7.5, color="5B6670")
 out = ROOT / "docs" / "HeatWatch_v2_Update_Note.docx"
